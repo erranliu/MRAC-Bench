@@ -5,6 +5,7 @@ from pathlib import Path
 from mrac_contracts.execution import ContractError
 from mrac_contracts.providers import load_provider
 
+from .antigravity_exec import AntigravityExecAdapter
 from .cases import load_trial
 from .codex_exec import CodexExecAdapter, saved_windows_sandbox
 from .models import BenchError, RunConfig
@@ -61,6 +62,8 @@ def main(argv=None) -> int:
         help="Explicit model reasoning effort, saved for every stage and resume",
     )
     run.add_argument("--codex-executable", default="codex")
+    run.add_argument("--agent-backend", choices=("codex", "antigravity"), default="codex")
+    run.add_argument("--antigravity-executable", default="agy", help="Native Antigravity CLI path")
     run.add_argument("--windows-sandbox", choices=("elevated", "unelevated"), default="elevated")
     run.add_argument("--provider-file", type=Path, help="Explicit Responses provider YAML/JSON")
     run = sub.add_parser("run", parents=[common], help="Run one Spec-MRAC case")
@@ -76,6 +79,7 @@ def main(argv=None) -> int:
     )
     resume.add_argument("--run-dir", type=Path, required=True)
     resume.add_argument("--codex-executable", default="codex")
+    resume.add_argument("--antigravity-executable", default="agy")
     resume.add_argument(
         "--input-file", type=Path, help="UTF-8 response for pending v2/exec questions"
     )
@@ -110,11 +114,20 @@ def main(argv=None) -> int:
                     print(report)
         elif args.command == "resume":
             provider = saved_provider(args.run_dir)
-            adapter = CodexExecAdapter(
-                args.codex_executable,
-                provider=provider,
-                windows_sandbox=saved_windows_sandbox(args.run_dir),
+            from .cases import load_yaml
+
+            metadata_path = args.run_dir / "run.yaml"
+            metadata = (
+                load_yaml(metadata_path.read_bytes(), "run.yaml") if metadata_path.exists() else {}
             )
+            if metadata.get("agent", {}).get("type") == "antigravity_cli":
+                adapter = AntigravityExecAdapter(args.antigravity_executable)
+            else:
+                adapter = CodexExecAdapter(
+                    args.codex_executable,
+                    provider=provider,
+                    windows_sandbox=saved_windows_sandbox(args.run_dir),
+                )
             path, result = saved_workflow(args.run_dir).resume(
                 args.run_dir, adapter, args.input_file, args.spec_file
             )
@@ -135,9 +148,16 @@ def main(argv=None) -> int:
                     args.related_spec,
                 )
             provider = load_provider(args.provider_file) if args.provider_file else None
-            adapter = CodexExecAdapter(
-                args.codex_executable, provider=provider, windows_sandbox=args.windows_sandbox
-            )
+            if args.agent_backend == "antigravity":
+                if provider is not None:
+                    raise BenchError(
+                        "PROVIDER_ERROR", "Antigravity does not use Responses providers"
+                    )
+                adapter = AntigravityExecAdapter(args.antigravity_executable)
+            else:
+                adapter = CodexExecAdapter(
+                    args.codex_executable, provider=provider, windows_sandbox=args.windows_sandbox
+                )
             project = args.project_root.resolve()
             config = RunConfig(
                 project,

@@ -35,7 +35,7 @@ from .transitions import repository_after_repair, repository_audited, spec_repai
 
 WORKFLOW = "repository-spec-freeze"
 STATE_VERSION = 3
-PROTOCOL_VERSION = 6
+PROTOCOL_VERSION = 7
 RESUMABLE = {
     "EXECUTION_ENVIRONMENT_ERROR",
     "PROVIDER_ERROR",
@@ -59,9 +59,9 @@ def save_record(store, folder, name, data):
     return store.evidence.write_json(relative, data)
 
 
-def parse_needs_input(text, audit_id):
+def parse_needs_input(text, audit_id, *, allow_fence=False):
     try:
-        value = decode(text)
+        value = decode(text, allow_fence=allow_fence)
         if (
             not isinstance(value, dict)
             or set(value) != {"disposition", "reason", "questions"}
@@ -112,7 +112,7 @@ def save_artifact(store, name, raw):
 
 def run_repository_flow(config, adapter, base, case, protocol, result, maximum, timeout, started):
     if not protocol.policy.executable:
-        raise BenchError("CASE_ERROR", "Unsupported protocol revision; use spec-mrac-v2@6")
+        raise BenchError("CASE_ERROR", "Unsupported protocol revision; use spec-mrac-v2@7")
     with session_lock(base.path):
         base.snapshot(
             "execution-config.json",
@@ -290,10 +290,12 @@ class Engine:
             )
             candidate = checkout["value"].candidate()
             if candidate == current:
-                repair = parse_needs_input(reply, pending["audit_id"])
+                repair = parse_needs_input(
+                    reply, pending["audit_id"], allow_fence=self.protocol.policy.allow_fence
+                )
             else:
                 try:
-                    response = decode(reply)
+                    response = decode(reply, allow_fence=self.protocol.policy.allow_fence)
                 except (ValueError, TypeError):
                     response = None
                 if isinstance(response, dict) and response.get("disposition") == "needs_input":
@@ -401,13 +403,18 @@ class Engine:
                 (self.store.path / "raw" / stage / "execution.json").read_bytes()
             )
             actual_id = execution["metadata"].get("thread_id")
-            if self.invoke.adapter.agent_type == "codex_exec" and not actual_id:
-                raise BenchError("AUDIT_INVALID", "Codex did not report a fresh audit session ID")
+            if (
+                self.invoke.adapter.agent_type in {"codex_exec", "antigravity_cli"}
+                and not actual_id
+            ):
+                raise BenchError("AUDIT_INVALID", "Agent did not report a fresh audit session ID")
             item["auditor_id"] = actual_id or item["auditor_id"]
             if item["auditor_id"] in self.flow["auditor_ids"]:
                 raise BenchError("AUDIT_INVALID", "Auditor identity reused")
             self.flow["auditor_ids"].append(item["auditor_id"])
-            audit = parse_audit(text, audit_id, self.repo)
+            audit = parse_audit(
+                text, audit_id, self.repo, allow_fence=self.protocol.policy.allow_fence
+            )
             item["audit"] = save_record(self.store, "audits", stage, audit)
             findings = assign_ids(audit)
         except BenchError as exc:
@@ -614,7 +621,7 @@ def load_session(path, *, allow_historical=False):
         case = case_from_snapshots(result["case_id"], snapshots)
         protocol = protocol_from_snapshots(result["protocol_id"], snapshots)
         # State 2 belongs to the historical adjudicated @1 protocol; @2+ uses state 3.
-        expected_protocol_version = {1} if version == 2 else {2, 3, 4, 5, PROTOCOL_VERSION}
+        expected_protocol_version = {1} if version == 2 else {2, 3, 4, 5, 6, PROTOCOL_VERSION}
         if (
             protocol.version not in expected_protocol_version
             or result["protocol_version"] != protocol.version

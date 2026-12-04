@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-04T10:59:17.869268+08:00",
+  "case": {
+    "number": "C000003",
+    "name": "case3",
+    "source_id": "steerline-pr196",
+    "version": 1
+  },
+  "preflight": {
+    "model": "claude-opus-5-5-high",
+    "reasoning_effort": "high",
+    "case": {
+      "case.yaml": {
+        "identical": true,
+        "sha256": "f6e9cbec5da6178475590e6723dcd78226abb89f6fbfa6da829edc32be76e50f"
+      },
+      "spec.md": {
+        "identical": true,
+        "sha256": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be"
+      },
+      "related/core-decoupling-10-client.spec.md": {
+        "identical": true,
+        "sha256": "676efe210c98fe8c60e1758c233a7dd33eaed428e9b3a77d6de73ffeb7799553"
+      },
+      "related/core-maintenance-constraints.md": {
+        "identical": true,
+        "sha256": "5761046aaab4db8ad1f32606bf27e77e4e45edd38f53bb1bf24565ae1d9f4cd1"
+      },
+      "related/core-decoupling-constraints.md": {
+        "identical": true,
+        "sha256": "96fd9d8236225d41098d632dc9e7920a2056e9f06fa22fb80eee15c3ca1f407e"
+      }
+    },
+    "code_identity": {
+      "sha256": "8d7436acb38794d50011f590c8cc76a78eb8aabc89eaafa892e6d849d0ddf476",
+      "python": "3.12.13 (main, May 10 2026, 19:35:37) [MSC v.1944 64 bit (AMD64)]",
+      "executable": "C:\\Users\\lmas1\\.codex\\worktrees\\208c\\MRAC-Bench\\.venv\\Scripts\\python.exe"
+    },
+    "same_code_as_neon": true,
+    "cli_version": "1.5.23",
+    "max_rounds": 8,
+    "timeout_seconds": 1800
+  },
+  "evidence_path": "runs/20261204T025424Z-steerline-pr196-f62e1f27",
+  "run_metadata": {
+    "run_id": "20261204T025424Z-steerline-pr196-f62e1f27",
+    "started_at": "2026-12-04T02:54:24.486345+00:00",
+    "ended_at": "2026-12-04T02:58:19.476692+00:00",
+    "benchmark_commit": "80536baedee98710ba12828109da8859bd5cd636",
+    "benchmark_dirty": true,
+    "python_version": "3.12.13 (main, May 10 2026, 19:35:37) [MSC v.1944 64 bit (AMD64)]",
+    "os": "Windows-11-10.0.26200-SP0",
+    "input_sha256": {
+      "case.yaml": "f6e9cbec5da6178475590e6723dcd78226abb89f6fbfa6da829edc32be76e50f",
+      "task.md": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be",
+      "related-spec-01.md": "676efe210c98fe8c60e1758c233a7dd33eaed428e9b3a77d6de73ffeb7799553",
+      "related-spec-02.md": "5761046aaab4db8ad1f32606bf27e77e4e45edd38f53bb1bf24565ae1d9f4cd1",
+      "related-spec-03.md": "96fd9d8236225d41098d632dc9e7920a2056e9f06fa22fb80eee15c3ca1f407e",
+      "protocol.yaml": "5770708e4f5869d94fbd1140d0702d92945f80a2de7e26cf86f9453f8d680c14",
+      "audit.md": "6f90c08872694b1e4707209a0fa55dfab893e09b51e223c2422297ee9420fb76",
+      "repair.md": "2acdedcfa59c67c2b37d8b22374bebbd3026e7ea80008f800029421103d8a1b6",
+      "execution-config.json": "ed8bb7a197397e446bc739a3ad9cb49994bdc87b5075c05593c0603cb5f3ce00"
+    },
+    "requested_config": {
+      "project_root": "C:\\Users\\lmas1\\.codex\\worktrees\\208c\\MRAC-Bench",
+      "case_id": "steerline-pr196",
+      "runs_dir": "C:\\Users\\lmas1\\.codex\\worktrees\\208c\\MRAC-Bench\\runs",
+      "workspace_dir": "C:\\Users\\lmas1\\.codex\\worktrees\\208c\\MRAC-Bench\\.workspaces",
+      "model": "claude-opus-5-5-high",
+      "max_rounds": 8,
+      "timeout_seconds": 1800,
+      "protocol_id": "spec-mrac-v2",
+      "reasoning_effort": "high",
+      "spec_file": null,
+      "run_id": null,
+      "provider": null
+    },
+    "case_id": "steerline-pr196",
+    "case_version": 1,
+    "protocol_selection": "explicit",
+    "protocol_id": "spec-mrac-v2",
+    "protocol_version": 6,
+    "repository": {
+      "url": "https://github.com/erranliu/SteerLine.git",
+      "commit": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "workspace": "C:\\Users\\lmas1\\.codex\\worktrees\\208c\\MRAC-Bench\\.workspaces\\f2ce7ce1b62b68f7\\6dce3cf1abf293e18bd78f92677c72a3fa2f0210"
+    },
+    "agent": {
+      "type": "antigravity_cli",
+      "model": "claude-opus-5-5-high",
+      "version": "1.5.23"
+    },
+    "effective_config": {
+      "max_audit_rounds": 8,
+      "agent_timeout_seconds": 1800,
+      "required_clean_audits": 2,
+      "model": "claude-opus-5-5-high",
+      "reasoning_effort": "high",
+      "readonly": false,
+      "ignore_user_config": true,
+      "windows_sandbox": null,
+      "execution_profile": "isolated-mcp-only"
+    },
+    "evidence_sha256": {
+      "input/case.yaml": "f6e9cbec5da6178475590e6723dcd78226abb89f6fbfa6da829edc32be76e50f",
+      "input/task.md": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be",
+      "input/related-spec-01.md": "676efe210c98fe8c60e1758c233a7dd33eaed428e9b3a77d6de73ffeb7799553",
+      "input/related-spec-02.md": "5761046aaab4db8ad1f32606bf27e77e4e45edd38f53bb1bf24565ae1d9f4cd1",
+      "input/related-spec-03.md": "96fd9d8236225d41098d632dc9e7920a2056e9f06fa22fb80eee15c3ca1f407e",
+      "input/protocol.yaml": "5770708e4f5869d94fbd1140d0702d92945f80a2de7e26cf86f9453f8d680c14",
+      "input/audit.md": "6f90c08872694b1e4707209a0fa55dfab893e09b51e223c2422297ee9420fb76",
+      "input/repair.md": "2acdedcfa59c67c2b37d8b22374bebbd3026e7ea80008f800029421103d8a1b6",
+      "input/execution-config.json": "ed8bb7a197397e446bc739a3ad9cb49994bdc87b5075c05593c0603cb5f3ce00",
+      "artifacts/spec.initial.md": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be",
+      "input/repository-manifest.json": "73f4a1706a739c8a3fff9b7719e51acb75f0cddabc36f57a95e178af56348056",
+      "input/repository-instructions.json": "ea1f4c4d50fda6c036a45661abaebbe244b2cecdbebd4d8420849b9316241966",
+      "raw/audit-01/antigravity-agent.md": "374e891a7caf821992707ba534ca2bc684fdade61a9bc216f7e108d75b7507dd",
+      "raw/audit-01/antigravity-mcp.json": "4dd0bfb83c3cab97cb8cc741adaea8f28a8a4e40b8e5362431bc64a00760c7ea",
+      "raw/audit-01/antigravity-settings.json": "a550c6a947b5021456634fe9529dfa7e4686271263a33c4ee2ea5cac3ecd0512",
+      "raw/audit-01/execution.json": "908b4f82fee632218d7a4ee8aa64e29ab352eda0fbd2e0290472831963d85e27",
+      "raw/audit-01/final.txt": "bc23bd1dbfd777bd0e92fd0de3933a73ebae68f4f9a8f43b26e7c7bff7c0afd2",
+      "raw/audit-01/invocation.json": "65e23337014ef9f3ad83be58b235108b5e861aa14a602b50c89c4431528ca80c",
+      "raw/audit-01/mcp-servers.json": "ee66d13273662642e8b1ed4cdd1381bf7cc89889c712d5ab3326ab6f9a06a73f",
+      "raw/audit-01/repository-after.json": "8f587de32b0202bbd7cdee1cbcf52407749a032665e571faabc29bcd87d20cb2",
+      "raw/audit-01/repository-before.json": "8f587de32b0202bbd7cdee1cbcf52407749a032665e571faabc29bcd87d20cb2",
+      "raw/audit-01/repository-read-events.jsonl": "5c6109cce5a7029218913038ae30281d7412484f69386d6304046f33e83ce7be",
+      "raw/audit-01/request.txt": "488d10439dcd0f2d43b778e158f7afc90e0613577624cfc5b0cc1c2f3821d36f",
+      "raw/audit-01/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw/audit-01/stdout.txt": "a3a6433e61eb5cd7752a03c85454fc0048c1755ac3f20e4c095bae5c1003f475"
+    },
+    "status": "AUDIT_INVALID"
+  },
+  "result": {
+    "run_id": "20261204T025424Z-steerline-pr196-f62e1f27",
+    "case_id": "steerline-pr196",
+    "case_version": 1,
+    "protocol_id": "spec-mrac-v2",
+    "protocol_version": 6,
+    "agent": {
+      "type": "antigravity_cli",
+      "model": "claude-opus-5-5-high",
+      "version": "1.5.23"
+    },
+    "status": "AUDIT_INVALID",
+    "convergence_round": null,
+    "audit_rounds": 1,
+    "repair_rounds": 0,
+    "trajectory": [
+      {
+        "audit_round": 1,
+        "audit_id": "20261204T025424Z-steerline-pr196-f62e1f27-audit-01",
+        "auditor_id": "185c0942-88c2-46b2-98e6-f122b818dfb7",
+        "artifact": "artifacts/spec.initial.md",
+        "artifact_sha256": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be",
+        "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+        "status": "AUDIT_INVALID",
+        "blocking_issue_count": null,
+        "repair_artifact": null
+      }
+    ],
+    "protocol_violation": false,
+    "usage": {
+      "wall_time_seconds": 234.984,
+      "tokens": null,
+      "cost": null
+    },
+    "error": {
+      "type": "AUDIT_INVALID",
+      "message": "Invalid repository audit: Expecting value: line 1 column 1 (char 0)",
+      "stage": "audit-01"
+    },
+    "final_artifact": "artifacts/spec.initial.md",
+    "workflow": "repository-spec-freeze",
+    "frozen_spec_sha256": null,
+    "clean_audit_ids": [],
+    "terminal_reason": null,
+    "flow": {
+      "schema_version": 3,
+      "phase": "AUDIT",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "clean": [],
+      "failure_streak": 0,
+      "pending_fix": null,
+      "active_audit": {
+        "audit_round": 1,
+        "audit_id": "20261204T025424Z-steerline-pr196-f62e1f27-audit-01",
+        "auditor_id": "185c0942-88c2-46b2-98e6-f122b818dfb7",
+        "artifact": "artifacts/spec.initial.md",
+        "artifact_sha256": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be",
+        "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+        "status": "AUDIT_INVALID",
+        "blocking_issue_count": null,
+        "repair_artifact": null
+      },
+      "sequence": 1,
+      "auditor_ids": [
+        "185c0942-88c2-46b2-98e6-f122b818dfb7"
+      ],
+      "repair_sequence": 0,
+      "resume_count": 0,
+      "last_call": null,
+      "artifact_sha256": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be",
+      "questions": [],
+      "responses": []
+    }
+  },
+  "calls": [
+    {
+      "stage": "audit-01",
+      "started": true,
+      "exit_code": 0,
+      "duration_seconds": 230.59299999999985,
+      "error_type": null,
+      "error_message": null,
+      "usage": {
+        "input_tokens": 210958,
+        "output_tokens": 14946,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 2806064,
+        "total_tokens": 225904
+      },
+      "metadata": {
+        "started_at": "2026-12-04T02:54:27.778548+00:00",
+        "started": true,
+        "cwd": "C:\\Users\\lmas1\\.codex\\worktrees\\208c\\MRAC-Bench\\.workspaces\\f2ce7ce1b62b68f7\\6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+        "model": "claude-opus-5-5-high",
+        "reasoning_effort": "high",
+        "readonly": true,
+        "timeout_seconds": 1800,
+        "harness_version": 3,
+        "agent_type": "antigravity_cli",
+        "execution_profile": "isolated-mcp-only",
+        "ignore_user_config": true,
+        "apps_enabled": false,
+        "native_tools_enabled": false,
+        "multi_agent_enabled": false,
+        "completion_grace_seconds": 30,
+        "tool_timeout_seconds": 300,
+        "command": [
+          "C:\\Users\\lmas1\\AppData\\Local\\Temp\\mrac-antigravity-probe-20261204\\agy.exe",
+          "--agent",
+          "mrac-bench",
+          "--model",
+          "claude-opus-5-5-high",
+          "--settings",
+          "C:\\Users\\lmas1\\AppData\\Local\\Temp\\mrac-agy-vub1cf7q\\settings.json",
+          "--disable-slash-commands",
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--effort",
+          "high"
+        ],
+        "process_cwd": "C:\\Users\\lmas1\\AppData\\Local\\Temp\\mrac-agy-vub1cf7q\\workspace",
+        "isolated_user_profile": "C:\\Users\\lmas1\\AppData\\Local\\Temp\\mrac-agy-vub1cf7q\\user",
+        "pid": 40436,
+        "startup_seconds": 0.078,
+        "progress": {
+          "agent_active_seconds": 229.468,
+          "tool_active_seconds": 4.173,
+          "non_tool_seconds": 225.295,
+          "post_completion_seconds": 1.047,
+          "completion_observed": true,
+          "events_observed": 471,
+          "pending_tools": [],
+          "pending_tool_diagnostics": [],
+          "failed_tools": 0,
+          "warnings": []
+        },
+        "thread_id": "185c0942-88c2-46b2-98e6-f122b818dfb7",
+        "completion_validation": {
+          "turn_completed": true,
+          "no_failed_event": true,
+          "no_pending_tools": true,
+          "final_message_present": true,
+          "final_file_nonempty": true,
+          "final_text_matches": true,
+          "failure_reasons": []
+        },
+        "teardown_seconds": 0.0,
+        "ended_at": "2026-12-04T02:58:18.377874+00:00",
+        "exit_code": 0,
+        "duration_seconds": 230.59299999999985,
+        "forced_cleanup": false,
+        "error_type": null,
+        "error_message": null
+      }
+    }
+  ],
+  "audits": {},
+  "cli_usage_totals": {
+    "input_tokens": 210958,
+    "output_tokens": 14946,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 2806064,
+    "total_tokens": 225904
+  },
+  "api_cost": null,
+  "execution_profile": "isolated-mcp-only",
+  "first_reply_diagnostic": {
+    "raw_reply": "```json\n{\"audit_id\":\"20261204T025424Z-steerline-pr196-f62e1f27-audit-01\",\"findings\":[{\"severity\":\"P1\",\"title\":\"The Spec assumes #71 already provides project discovery and execution-profile interfaces, but the clientcontracts/steerlineclient code at the fixed commit does not have them, and the Spec does not say who adds them\",\"evidence\":\"Spec §必须交付 items 1–2 say the console switches to '#71 公共纯值/接口', that '项目身份…默认实现唯一归 #71 adapter', and that '方案列表消费非秘密描述与固定身份/支持原因'. core-maintenance-constraints.md assigns ownership as '#71 定义，#72 消费'. At HEAD 6dce3cf, the pure contracts in internal/steerline/clientcontracts/client.go (ProjectRef, ProjectSnapshot, Resources, Factory, Client = Lifecycle+TaskClient+ProjectQueries+ConversationQueries+Controls+Decisions) and observations.go contain none of the following: a project catalog or config-file listing, a project-conflict value, a non-secret execution-profile summary, a default-profile indicator, or a loaded-config digest. The only profile-related field is ControlPayload.ExecutionProfileID/Digest. The console still does all of this itself through steerline.Config: console/model.go LoadProjects/makeProjectRef (ConfigSource.LoadConfig returns steerline.Config, then config.ResolveIdentity and the same-repository Conflict detection); console/profile_choice.go (state.ref.Config.AvailableExecutionProfiles, profile.StaticUnavailableReason, ResolveExecutionProfile, and rendering of ExecutionPolicy/ImplementationDisplay); console/model_control.go toggleMode/createActionWithProfile (Config.DefaultProfileID, AvailableExecutionProfiles()[0]); console/execution_profile.go executionConfigMismatch (ref.Config.LoadedConfigDigest). The outer layer only supplies steerlineapp/console.go ConsoleConfigSource{ConfigFiles, LoadConfig→steerline.Config}. Deleting ProjectRef.Config therefore requires new pure contract types plus adapter/app methods for project listing, profile summaries, default profile and config match. The Spec never lists these additions or names their owner and files. That leaves the implementer to choose between editing the '#71-owned' contracts without authorization and keeping the Config dependency, which the Spec forbids.\"},{\"severity\":\"P1\",\"title\":\"The recovery inspection view calls the center directly and has no #71 interface; the Spec neither covers it nor protects it\",\"evidence\":\"Spec item 1 lists only ProjectRef/ProjectSnapshot, QuerySource, ControlClient and DecisionCommandClient for migration. CM72-1 requires that '所有产品读取/命令通过 #71 注入接口', and the 'console 全体源码' must not import the root package. CM72-2 lists the representative behaviours to keep, and recovery is not among them. At HEAD, console/model_control.go inspectSelectedRecovery calls steerline.InspectRecovery(ctx, ref.Config, runID). That function is defined in internal/steerline/recovery.go and performs Config.ResolveIdentity, LoadDatabaseRuntime and read-only host/workspace/claim/PR probes. console/model.go stores the result as recoveryReport *steerline.RecoveryInspection and recoveryInspectionMsg.report, and console/view.go renderRecoveryInspection and console/model_keys.go use it. RecoveryInspection is defined only in the root package and is not a contracts alias. clientcontracts.Client and steerlineclient.Client (client.go) have no recovery-inspection method, and steerlineapp/client.go ClientResources wires none. The Spec does not say whether #72 must add a pure RecoveryInspection value plus an adapter method, or how to keep the existing panel. An implementation can therefore only satisfy CM72-1 by dropping an existing user-visible feature, or keep the feature by leaving a root/Config dependency.\"},{\"severity\":\"P2\",\"title\":\"The candidate-freshness check and request-ID generation used by the UI live in the forbidden adapter or the root package, and the Spec does not give them a pure home\",\"evidence\":\"Spec item 3 requires buttons and shortcuts to use '服务端资格/原因' and says '请求 ID 在发送前保留'. Item 1 forbids importing the default client adapter or the root package. At HEAD, console/source.go candidateFreshness delegates to steerlineclient.CandidateFreshness (internal/steerlineclient/eligibility.go). Its callers decide whether actions are enabled: console/model_control.go startSelected/createActionWithProfile/candidateActionReason, console/view.go and console/view_tasks.go. Request and command IDs come from steerline.NewControlRequestID (console/model_control.go createActionWithProfile, console/model.go decision submit, console/preferences.go; defined in internal/steerline/control_client.go). The adapter has a separate steerlineclient.NewRequestID (client.go). Answerer identity comes from steerline.AnswererName (internal/steerline/decision.go). clientcontracts exposes no freshness or eligibility result in ProjectSnapshot or ServiceConnection beyond CanControl/CanStart, and no ID generator. The Spec does not say whether freshness becomes part of the snapshot or a contract function, or where ID and answerer generation moves. Without that, the implementer has to copy the freshness rule into the UI (a second eligibility rule, which the Spec forbids) or keep the adapter or root import.\"},{\"severity\":\"P2\",\"title\":\"The preferences window lock depends on the root-package platform lock, and the Spec does not say what replaces it\",\"evidence\":\"Spec item 4 keeps preference isolation as TUI-owned, and item 1 forbids imports of the root package or '具体平台'. At HEAD, console/preferences.go viewProfile holds lock *steerline.RepoLock and acquires it with steerline.LockRepository(dir). That function is implemented per OS in internal/steerline/platform_linux.go and platform_windows.go. clientcontracts and steerlineclient provide no lock or preference-store port, and steerlineapp/console.go ConsoleOptions injects none. The Spec does not say whether this OS lock moves into a TUI-owned file, becomes a neutral package, or is injected by the app layer. As written, the single-window and same-repository/different-config preference isolation of item 4 conflicts with the import ban, and the lock might be duplicated without the Spec saying so.\"}]}\n```\n",
+    "code_fence": true,
+    "accepted_by_benchmark": false,
+    "unvalidated_payload": {
+      "audit_id": "20261204T025424Z-steerline-pr196-f62e1f27-audit-01",
+      "findings": [
+        {
+          "severity": "P1",
+          "title": "The Spec assumes #71 already provides project discovery and execution-profile interfaces, but the clientcontracts/steerlineclient code at the fixed commit does not have them, and the Spec does not say who adds them",
+          "evidence": "Spec §必须交付 items 1–2 say the console switches to '#71 公共纯值/接口', that '项目身份…默认实现唯一归 #71 adapter', and that '方案列表消费非秘密描述与固定身份/支持原因'. core-maintenance-constraints.md assigns ownership as '#71 定义，#72 消费'. At HEAD 6dce3cf, the pure contracts in internal/steerline/clientcontracts/client.go (ProjectRef, ProjectSnapshot, Resources, Factory, Client = Lifecycle+TaskClient+ProjectQueries+ConversationQueries+Controls+Decisions) and observations.go contain none of the following: a project catalog or config-file listing, a project-conflict value, a non-secret execution-profile summary, a default-profile indicator, or a loaded-config digest. The only profile-related field is ControlPayload.ExecutionProfileID/Digest. The console still does all of this itself through steerline.Config: console/model.go LoadProjects/makeProjectRef (ConfigSource.LoadConfig returns steerline.Config, then config.ResolveIdentity and the same-repository Conflict detection); console/profile_choice.go (state.ref.Config.AvailableExecutionProfiles, profile.StaticUnavailableReason, ResolveExecutionProfile, and rendering of ExecutionPolicy/ImplementationDisplay); console/model_control.go toggleMode/createActionWithProfile (Config.DefaultProfileID, AvailableExecutionProfiles()[0]); console/execution_profile.go executionConfigMismatch (ref.Config.LoadedConfigDigest). The outer layer only supplies steerlineapp/console.go ConsoleConfigSource{ConfigFiles, LoadConfig→steerline.Config}. Deleting ProjectRef.Config therefore requires new pure contract types plus adapter/app methods for project listing, profile summaries, default profile and config match. The Spec never lists these additions or names their owner and files. That leaves the implementer to choose between editing the '#71-owned' contracts without authorization and keeping the Config dependency, which the Spec forbids."
+        },
+        {
+          "severity": "P1",
+          "title": "The recovery inspection view calls the center directly and has no #71 interface; the Spec neither covers it nor protects it",
+          "evidence": "Spec item 1 lists only ProjectRef/ProjectSnapshot, QuerySource, ControlClient and DecisionCommandClient for migration. CM72-1 requires that '所有产品读取/命令通过 #71 注入接口', and the 'console 全体源码' must not import the root package. CM72-2 lists the representative behaviours to keep, and recovery is not among them. At HEAD, console/model_control.go inspectSelectedRecovery calls steerline.InspectRecovery(ctx, ref.Config, runID). That function is defined in internal/steerline/recovery.go and performs Config.ResolveIdentity, LoadDatabaseRuntime and read-only host/workspace/claim/PR probes. console/model.go stores the result as recoveryReport *steerline.RecoveryInspection and recoveryInspectionMsg.report, and console/view.go renderRecoveryInspection and console/model_keys.go use it. RecoveryInspection is defined only in the root package and is not a contracts alias. clientcontracts.Client and steerlineclient.Client (client.go) have no recovery-inspection method, and steerlineapp/client.go ClientResources wires none. The Spec does not say whether #72 must add a pure RecoveryInspection value plus an adapter method, or how to keep the existing panel. An implementation can therefore only satisfy CM72-1 by dropping an existing user-visible feature, or keep the feature by leaving a root/Config dependency."
+        },
+        {
+          "severity": "P2",
+          "title": "The candidate-freshness check and request-ID generation used by the UI live in the forbidden adapter or the root package, and the Spec does not give them a pure home",
+          "evidence": "Spec item 3 requires buttons and shortcuts to use '服务端资格/原因' and says '请求 ID 在发送前保留'. Item 1 forbids importing the default client adapter or the root package. At HEAD, console/source.go candidateFreshness delegates to steerlineclient.CandidateFreshness (internal/steerlineclient/eligibility.go). Its callers decide whether actions are enabled: console/model_control.go startSelected/createActionWithProfile/candidateActionReason, console/view.go and console/view_tasks.go. Request and command IDs come from steerline.NewControlRequestID (console/model_control.go createActionWithProfile, console/model.go decision submit, console/preferences.go; defined in internal/steerline/control_client.go). The adapter has a separate steerlineclient.NewRequestID (client.go). Answerer identity comes from steerline.AnswererName (internal/steerline/decision.go). clientcontracts exposes no freshness or eligibility result in ProjectSnapshot or ServiceConnection beyond CanControl/CanStart, and no ID generator. The Spec does not say whether freshness becomes part of the snapshot or a contract function, or where ID and answerer generation moves. Without that, the implementer has to copy the freshness rule into the UI (a second eligibility rule, which the Spec forbids) or keep the adapter or root import."
+        },
+        {
+          "severity": "P2",
+          "title": "The preferences window lock depends on the root-package platform lock, and the Spec does not say what replaces it",
+          "evidence": "Spec item 4 keeps preference isolation as TUI-owned, and item 1 forbids imports of the root package or '具体平台'. At HEAD, console/preferences.go viewProfile holds lock *steerline.RepoLock and acquires it with steerline.LockRepository(dir). That function is implemented per OS in internal/steerline/platform_linux.go and platform_windows.go. clientcontracts and steerlineclient provide no lock or preference-store port, and steerlineapp/console.go ConsoleOptions injects none. The Spec does not say whether this OS lock moves into a TUI-owned file, becomes a neutral package, or is injected by the app layer. As written, the single-window and same-repository/different-config preference isolation of item 4 conflicts with the import ban, and the lock might be duplicated without the Spec saying so."
+        }
+      ]
+    }
+  }
+}

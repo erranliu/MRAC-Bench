@@ -70,6 +70,9 @@ def run_case(
             timeout_seconds=config.timeout_seconds,
             spec_file=config.spec_file,
         )
+        validate_protocol = getattr(adapter, "validate_protocol", None)
+        if validate_protocol:
+            validate_protocol(protocol)
         maximum, timeout = effective.max_audit_rounds, effective.timeout_seconds
         result.update(
             case_version=case.version, protocol_id=protocol.id, protocol_version=protocol.version
@@ -95,6 +98,9 @@ def run_case(
             },
         )
         store.save_metadata()
+        if getattr(adapter, "execution_profile", None):
+            store.metadata["effective_config"]["execution_profile"] = adapter.execution_profile
+            store.save_metadata()
         if config.provider is not None:
             store.metadata["effective_config"]["provider"] = config.provider
             store.save_metadata()
