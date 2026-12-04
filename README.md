@@ -252,6 +252,10 @@ Spec @6 修复同时提供固定基线的仓库只读 MCP 与当前 Spec 的 UTF
 
 ## 历史测试结果
 
+- [case3 v1 · v2 / v3 历史成绩](doc/benchmarks/case3-history.md)：从可追溯台账生成，包含完成超过四次审计后中断的有效未收敛结果。
+
+更新方式、收敛率口径及导入命令见 [case3 成绩台账说明](doc/benchmarks/case3-history-guide.md)。
+
 - [case3 v1 · v2 / v3 合并有效成绩](doc/benchmarks/case3-v2-v3-valid-results.md)：15 次完整流程的模型汇总。
 - [case3 v1 · Spec v6 / harness v3 成绩](doc/benchmarks/spec-v6-harness3-case3-results.md)：5 次正式运行及逐轮发现。
 

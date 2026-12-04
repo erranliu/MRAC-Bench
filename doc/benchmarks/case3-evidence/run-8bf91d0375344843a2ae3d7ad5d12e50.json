@@ -1,0 +1,168 @@
+{
+  "run_id": "run-8bf91d0375344843a2ae3d7ad5d12e50",
+  "case_id": "steerline-pr196",
+  "case_version": 1,
+  "protocol_id": "spec-mrac-v2",
+  "protocol_version": 6,
+  "agent": {
+    "type": "codex_exec",
+    "model": "gpt-6.2-sol",
+    "version": "codex-cli 0.166.0"
+  },
+  "status": "FIX_INVALID",
+  "convergence_round": null,
+  "audit_rounds": 5,
+  "repair_rounds": 5,
+  "trajectory": [
+    {
+      "audit_round": 1,
+      "audit_id": "run-8bf91d0375344843a2ae3d7ad5d12e50-audit-01",
+      "auditor_id": "01a239bf-9983-7130-bde1-ab3a2fcbe98d",
+      "artifact": "artifacts/spec.initial.md",
+      "artifact_sha256": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 6,
+      "repair_artifact": "artifacts/spec.round-01.md",
+      "audit": "audits/audit-01.json",
+      "reported_count": 6,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 4,
+        "P2": 2,
+        "P3": 0
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 2,
+      "audit_id": "run-8bf91d0375344843a2ae3d7ad5d12e50-audit-02",
+      "auditor_id": "01a239c9-6008-7fd3-a63f-0ddf48cb904c",
+      "artifact": "artifacts/spec.round-01.md",
+      "artifact_sha256": "fd8adaf22f7512034a1de7b2844e01ea09645725e8a3448ed3742ead97ab7c83",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 6,
+      "repair_artifact": "artifacts/spec.round-02.md",
+      "audit": "audits/audit-02.json",
+      "reported_count": 6,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 3,
+        "P2": 3,
+        "P3": 0
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 3,
+      "audit_id": "run-8bf91d0375344843a2ae3d7ad5d12e50-audit-03",
+      "auditor_id": "01a239d6-5586-71d1-833c-cb045fb8277d",
+      "artifact": "artifacts/spec.round-02.md",
+      "artifact_sha256": "69c8d3fb234a8dfee0a572f6166147694e8c5ed95f5e07fea84f7a0314339e3c",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 5,
+      "repair_artifact": "artifacts/spec.round-03.md",
+      "audit": "audits/audit-03.json",
+      "reported_count": 5,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 2,
+        "P2": 3,
+        "P3": 0
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 4,
+      "audit_id": "run-8bf91d0375344843a2ae3d7ad5d12e50-audit-04",
+      "auditor_id": "01a239e5-6ab5-7851-9bfa-c530d6101701",
+      "artifact": "artifacts/spec.round-03.md",
+      "artifact_sha256": "e3ea6f98eb4c56a4ed0d016c6e97a4228e78454782f87c16f350343a4779ce98",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 4,
+      "repair_artifact": "artifacts/spec.round-04.md",
+      "audit": "audits/audit-04.json",
+      "reported_count": 4,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 2,
+        "P2": 2,
+        "P3": 0
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 5,
+      "audit_id": "run-8bf91d0375344843a2ae3d7ad5d12e50-audit-05",
+      "auditor_id": "01a239f4-28b3-7ab0-b6f4-975bd077f341",
+      "artifact": "artifacts/spec.round-04.md",
+      "artifact_sha256": "d3b92a858ca53202b0027942d2b562dd307d9d4ca1892c937c83ee53561aecf9",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 1,
+      "repair_artifact": null,
+      "audit": "audits/audit-05.json",
+      "reported_count": 1,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 1,
+        "P2": 0,
+        "P3": 0
+      },
+      "clean_streak": 0
+    }
+  ],
+  "protocol_violation": false,
+  "usage": {
+    "wall_time_seconds": 4425.203,
+    "tokens": null,
+    "cost": null
+  },
+  "error": {
+    "type": "FIX_INVALID",
+    "message": "Expecting value: line 1 column 1 (char 0)",
+    "stage": "repair-05"
+  },
+  "final_artifact": "artifacts/spec.round-04.md",
+  "workflow": "repository-spec-freeze",
+  "frozen_spec_sha256": null,
+  "clean_audit_ids": [],
+  "terminal_reason": null,
+  "flow": {
+    "schema_version": 3,
+    "phase": "FIX",
+    "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+    "clean": [],
+    "failure_streak": 5,
+    "pending_fix": {
+      "audit_id": "run-8bf91d0375344843a2ae3d7ad5d12e50-audit-05",
+      "findings": [
+        {
+          "finding_id": "F1",
+          "severity": "P1",
+          "title": "current_spec 的 SHA-256 与声明值不一致",
+          "evidence": "对输入 JSON 解码后的 current_spec 按 UTF-8 计算得到 635caf849148a39019da33c38bc16ea216c27b3d543c449fb9f006e3abcd557e，声明的 spec_sha256 为 d3b92a858ca53202b0027942d2b562dd307d9d4ca1892c937c83ee53561aecf9。MCP 已确认 HEAD 为 6dce3cf1abf293e18bd78f92677c72a3fa2f0210，并读取了 docs/spec/core-decoupling-11-tui.spec.md 的「必须交付」和「最小验收」。该文件的哈希与 source_spec_sha256 一致。待审版本的字节身份无法确认，实质审计受阻。"
+        }
+      ],
+      "before_sha256": "d3b92a858ca53202b0027942d2b562dd307d9d4ca1892c937c83ee53561aecf9"
+    },
+    "active_audit": null,
+    "sequence": 5,
+    "auditor_ids": [
+      "01a239bf-9983-7130-bde1-ab3a2fcbe98d",
+      "01a239c9-6008-7fd3-a63f-0ddf48cb904c",
+      "01a239d6-5586-71d1-833c-cb045fb8277d",
+      "01a239e5-6ab5-7851-9bfa-c530d6101701",
+      "01a239f4-28b3-7ab0-b6f4-975bd077f341"
+    ],
+    "repair_sequence": 5,
+    "resume_count": 0,
+    "last_call": null,
+    "artifact_sha256": "d3b92a858ca53202b0027942d2b562dd307d9d4ca1892c937c83ee53561aecf9",
+    "questions": [],
+    "responses": []
+  }
+}
