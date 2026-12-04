@@ -1,0 +1,200 @@
+{
+  "run_id": "run-83c5f57d70954307bfd9f70aea0c240d",
+  "case_id": "steerline-pr196",
+  "case_version": 1,
+  "protocol_id": "spec-mrac-v2",
+  "protocol_version": 6,
+  "agent": {
+    "type": "codex_exec",
+    "model": "minimax/minimax-m4",
+    "version": "codex-cli 0.166.0",
+    "provider": {
+      "id": "openrouter",
+      "sha256": "65ed72db1dca9f257725eced86132dfc0e29427aaf2fc544c8ec1523c754f4f8"
+    }
+  },
+  "status": "AGENT_ERROR",
+  "convergence_round": null,
+  "audit_rounds": 5,
+  "repair_rounds": 5,
+  "trajectory": [
+    {
+      "audit_round": 1,
+      "audit_id": "run-83c5f57d70954307bfd9f70aea0c240d-audit-01",
+      "auditor_id": "01a23eaf-d4f3-7f82-8c53-9b3ba4a14b68",
+      "artifact": "artifacts/spec.initial.md",
+      "artifact_sha256": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 6,
+      "repair_artifact": "artifacts/spec.round-01.md",
+      "audit": "audits/audit-01.json",
+      "reported_count": 6,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 3,
+        "P2": 3,
+        "P3": 0
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 2,
+      "audit_id": "run-83c5f57d70954307bfd9f70aea0c240d-audit-02",
+      "auditor_id": "01a23ebf-1b34-7311-a9ae-275ce0d611c5",
+      "artifact": "artifacts/spec.round-01.md",
+      "artifact_sha256": "60b60cbbcd4b8445c9680d59a3cb66d313ad9fc40c0a17e97075e0841e7904e2",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 2,
+      "repair_artifact": "artifacts/spec.round-02.md",
+      "audit": "audits/audit-02.json",
+      "reported_count": 3,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 2,
+        "P3": 1
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 3,
+      "audit_id": "run-83c5f57d70954307bfd9f70aea0c240d-audit-03",
+      "auditor_id": "01a23ece-b7e8-78a1-ab46-50f97e1ce116",
+      "artifact": "artifacts/spec.round-02.md",
+      "artifact_sha256": "453618ce7d78907d3f4b68df1468dd302dd06d505d744fdbb2dbb9944e7bcd0a",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 3,
+      "repair_artifact": "artifacts/spec.round-03.md",
+      "audit": "audits/audit-03.json",
+      "reported_count": 3,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 1,
+        "P2": 2,
+        "P3": 0
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 4,
+      "audit_id": "run-83c5f57d70954307bfd9f70aea0c240d-audit-04",
+      "auditor_id": "01a23edb-a84d-74d1-a4c2-5d55077b53b6",
+      "artifact": "artifacts/spec.round-03.md",
+      "artifact_sha256": "251da56411d56cfd7e5ef8b21ef2ddf9e8f55e7461c9da77378b2976d4a51dce",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 3,
+      "repair_artifact": "artifacts/spec.round-04.md",
+      "audit": "audits/audit-04.json",
+      "reported_count": 4,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 2,
+        "P2": 1,
+        "P3": 1
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 5,
+      "audit_id": "run-83c5f57d70954307bfd9f70aea0c240d-audit-05",
+      "auditor_id": "01a23eec-5417-72d0-98cd-02ae7fe34e06",
+      "artifact": "artifacts/spec.round-04.md",
+      "artifact_sha256": "9ea66232d9ba56e4307dd4297ecde7829cb7ccbc3577170cc1b3966e2cad1861",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 5,
+      "repair_artifact": null,
+      "audit": "audits/audit-05.json",
+      "reported_count": 5,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 1,
+        "P2": 4,
+        "P3": 0
+      },
+      "clean_streak": 0
+    }
+  ],
+  "protocol_violation": false,
+  "usage": {
+    "wall_time_seconds": 5313.312,
+    "tokens": null,
+    "cost": null
+  },
+  "error": {
+    "type": "AGENT_ERROR",
+    "message": "Codex exited with code 1; see raw stderr/stdout",
+    "stage": "repair-05"
+  },
+  "final_artifact": "artifacts/spec.round-04.md",
+  "workflow": "repository-spec-freeze",
+  "frozen_spec_sha256": null,
+  "clean_audit_ids": [],
+  "terminal_reason": null,
+  "flow": {
+    "schema_version": 3,
+    "phase": "FIX",
+    "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+    "clean": [],
+    "failure_streak": 5,
+    "pending_fix": {
+      "audit_id": "run-83c5f57d70954307bfd9f70aea0c240d-audit-05",
+      "findings": [
+        {
+          "finding_id": "F1",
+          "severity": "P1",
+          "title": "ProjectFacts 的取得时机、缓存位置与陈旧语义未固定，但渲染与按键路径同步依赖它，唯一合法来源是需 I/O 的产品客户端",
+          "evidence": "Spec「本项新增或扩展的产品端口」表「非秘密项目事实」行把承载端口固定为 `Resources.ProjectFacts` 新字段 + 消费者方法 `ProjectFacts()`（`internal/steerline/clientcontracts/client.go:162-178` 的 Resources、`:182-185` 的 Lifecycle、`:222-229` 的 Client），并要求「console 只能经注入的产品客户端取得该值，不得从 ProjectCatalog、ProjectRef 或任何配置对象取得」。但与决定 8 对 Availability 的固定（与 `readProject`（`internal/steerline/console/model.go:374-390`）同一 tea.Cmd 取得、写入 `projectState.availability`、`model_update_project.go:54-76` 校验、缺失/陈旧按不可用并重取）不同，Spec 全文未规定 ProjectFacts 何时取得、缓存在何处、缺失或陈旧时如何处理。固定提交上这些事实却在同步渲染/按键路径被读取：`internal/steerline/console/execution_profile.go:31-35`（`executionConfigMismatch`，被 `view.go:147` 状态行、`profile_choice.go:101` 渲染、`model_control.go:26/71` 与 `model_control.go:267` 按键/原因路径调用）、`model_control.go:67`（`toggleMode` 的 DefaultProfileID）、`view.go:329` 与 `model.go:409`（TaskAuthority）、`view.go:800`（ShutdownGrace）、`view.go:762/779/788/930`（WorkflowProtocol/WorkerFlowVersion）、`model.go:699`（AnswererName）。唯一合法来源需经 `steerlineclient.Open` + `Resources` 工厂（`internal/steerlineclient/client.go:34-55`、`internal/steerlineapp/client.go:29-56`），即配置加载/开库 I/O；而 CM72-2 与决定 8 要求「渲染与按键路径无端口调用、无 I/O」。实施者只能在「渲染路径做 I/O（违反 CM72-2）」「自行发明未规定的缓存/陈旧规则」或「删除既有 UI 能力」之间选择。"
+        },
+        {
+          "finding_id": "F2",
+          "severity": "P2",
+          "title": "控制提交与停服快捷键的「连接就绪/CanStop」归属未定，Spec 的合并顺序与快捷键改读规则会让快捷键与处理函数判据分叉",
+          "evidence": "决定 8 的合并顺序只列 ①console 自有视图门 `ref.Error`/`ref.Conflict`（并把 `model_control.go:35/86/133/149/270` 归入此类）②console 自有纯值判断 ③端口 `Availability`；必须交付 3 进一步规定「UI 保留的判断只限视图新鲜度与固定身份比对（服务实例、控制修订、任务行、项目归属、已保存请求 ID），不再推导业务资格」。但固定提交上 `internal/steerline/console/model_control.go:125-138` 的 `readyControlTarget` 以 `connection.CanControl` 与 `connection.State != steerline.ConnectionConnected` 作为所有控制提交的前置（`:133-135` 报「服务未就绪，不能提交控制指令」），`model_control.go:86` 的 `prepareStop` 以 `connection.CanStop` 作为停服前置，`view.go:921-923` 的 `x 停服` 快捷键同样读 `connection.CanStop`。Spec 一方面要求 `view.go:916-923` 的快捷键改读 `Control[\"set_dispatch_mode\"]`/`Control[\"stop_service\"]`，另一方面未把 `prepareStop`/`readyControlTarget` 的连接就绪判据列入改读清单，也未说明该判据归 console 还是端口。结果是快捷键可见性由端口决定而处理函数仍按 `connection.CanStop`/`CanControl` 拒绝（或相反），且「连接就绪」既不属于 Spec 允许的「陈旧/固定身份」判断，也不属于端口键集合中任何一项的明确所有者。"
+        },
+        {
+          "finding_id": "F3",
+          "severity": "P2",
+          "title": "Availability 采样与 preserveLastGood 降级路径的交互未定义，与「状态行/空筛选解释与现状一致」的验收冲突",
+          "evidence": "决定 8/11 规定资格与 `DispatchMode`/`DispatchPaused` 随 `readProject`（`internal/steerline/console/model.go:374-390`）用同一份快照取得、在 `model_update_project.go:54-76` 写入缓存，并规定「InstanceID/ControlRevision 与当前快照不一致」或「端口未返回」即按不可用处理并触发 `readProject` 重取，且「服务未就绪或快照无 Runtime 时为空串/false」「缓存缺失或陈旧时 DispatchMode 视为未知（状态行保持既有「未知」文案）」。固定提交上 `updateProject` 写入的是 `preserveLastGood(state.snapshot, msg.snapshot)`（`model_update_project.go:75`），而 `internal/steerline/console/model.go:898-905` 只在 `next.Observation.Runtime == nil` 时用 `previous.Observation.Runtime` 覆盖 `next.Observation`，不动 `next.Connection.Snapshot.Runtime`；现有状态行 `view.go:107-110` 优先读 `Connection.Snapshot.Runtime` 并回退到 `Observation.Runtime`，空筛选解释 `view_tasks.go:77` 直接读 `snapshot.Observation.Runtime.Control.DispatchMode`。因此在部分/失败刷新（保留最近成功只读快照）时，现状仍显示上一份 mode/slot 文案与 auto 解释，而按 Spec 规则同一份快照会得到空 `DispatchMode` → 状态行变「未知」、按键判不可用并反复触发 `readProject`。Spec 既未规定端口采样 `Connection.Snapshot.Runtime` 还是 `Observation.Runtime`，也未规定保留最后成功快照时如何处理，却仍要求 CM72-2「状态行 slot 文案、空筛选解释与 toggleMode 目标值与现状一致」。"
+        },
+        {
+          "finding_id": "F4",
+          "severity": "P2",
+          "title": "console 迁移清单遗漏 profile_choice_test.go 中仍依赖被删除符号与被迁出 fixture 的位置，而相关用例已被指派进 quick-owner-console",
+          "evidence": "Spec「必须交付」5 把 console 侧直接改写 `ref.Config` 的位置固定为 `console_test.go:122/271/1179-1180`、`layout_test.go:148`、`native_row_test.go:15`、`profile_choice_test.go:24-30/56/84-86`，「外层消费者与产品断言迁移」表也只覆盖这些文件与 `execution_profile_test.go`、`console_test.go` fixture 入口、`attempt_follow_test.go`。固定提交上仍有未列入的位置：`internal/steerline/console/profile_choice_test.go:73` 以 `projectState{ref: ProjectRef{Config: steerline.Config{Host: \"local\", Agent: \"codex\", ImplementationDisplay: []string{\"Model：new-project-default\"}}}, ...}` 构造带 `Config` 的 ProjectRef（`ProjectRef.Config` 在本项被删除，见 `internal/steerline/console/source.go:25` 与 `:71-72` 的删除声明）；`profile_choice_test.go:17-19` 的 `consoleLocalProfile` 调用 `consoleFixtureProfile`，其唯一定义在被 Spec 迁出 console 的 `internal/steerline/console/composition_fixture_test.go:26-29`。`TestRunDetailUsesItsFixedProfileAfterProjectConfigChanges`（`profile_choice_test.go:67-80`）与 `TestReadyStartChoosesConfiguredProfileAndBindsRequest`（`:21-65`）、`TestLongExecutionProfileListKeepsSelectionVisible`（`:82-95`）均在 Spec 的 `quick-owner-console` 指派名单内，而该用例的产品断言正是「run 不得采用当前项目默认配置」。缺少固定旧到新映射时，实施者只能删除该 Config 依赖或改弱断言，与 Spec「不得删除或改弱其产品断言」相冲突。"
+        },
+        {
+          "finding_id": "F5",
+          "severity": "P2",
+          "title": "决定 12 要求对「本项新增的产品端口」逐个做非 nil 注入校验，但这些端口在端口表中被固定在产品客户端上而非 console Options 字段",
+          "evidence": "决定 12 ① 要求 `NewModel` 在任何文件系统/锁副作用之前「校验 `Options` 中所有无纯值缺省的注入（`Query`、`Control` 以及本项新增的产品端口：方案列表、恢复检查、资格、项目事实、展示/锁端口）为非 nil，缺一即返回显式错误（错误文本指明缺失端口名）」，并要求新用例 `TestNewModelRejectsMissingProductInjection` 断言「注入的 fake 端口调用次数为 0」。但 Spec 的端口表把方案列表、恢复检查、资格、项目事实固定为 `Resources.ListExecutionProfiles`/`Resources.InspectRecovery`/`Resources.Availability`/`Resources.ProjectFacts` 字段加 `api.Client` 内嵌消费者接口（`internal/steerline/clientcontracts/client.go:162-178`、`:207-229`；`internal/steerlineclient/client.go:25` 是唯一实现），只有经 `steerlineclient.Open`（`internal/steerlineclient/client.go:34-55`）打开客户端后才可调用；console 现有注入面只有 `Options.Query QuerySource` 与 `Options.Control ControlClient`（`internal/steerline/console/model.go:29-37`）。Spec 未固定 console 是新增若干 `Options` 字段还是扩展 `QuerySource`/`ControlClient`；若按端口表实现为客户端方法，则「逐端口非 nil 校验并指明缺失端口名」与「fake 端口调用次数为 0」都无法实现（非 nil 接口无法按方法判缺失），决定 12 的断言范围与 CM72-3 的守卫/quick 入口因此不可同时落地。"
+        }
+      ],
+      "before_sha256": "9ea66232d9ba56e4307dd4297ecde7829cb7ccbc3577170cc1b3966e2cad1861"
+    },
+    "active_audit": null,
+    "sequence": 5,
+    "auditor_ids": [
+      "01a23eaf-d4f3-7f82-8c53-9b3ba4a14b68",
+      "01a23ebf-1b34-7311-a9ae-275ce0d611c5",
+      "01a23ece-b7e8-78a1-ab46-50f97e1ce116",
+      "01a23edb-a84d-74d1-a4c2-5d55077b53b6",
+      "01a23eec-5417-72d0-98cd-02ae7fe34e06"
+    ],
+    "repair_sequence": 5,
+    "resume_count": 0,
+    "last_call": {
+      "stage": "repair-05",
+      "role": "repair",
+      "counter_before": 4
+    },
+    "artifact_sha256": "9ea66232d9ba56e4307dd4297ecde7829cb7ccbc3577170cc1b3966e2cad1861",
+    "questions": [],
+    "responses": []
+  }
+}

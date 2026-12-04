@@ -1,0 +1,186 @@
+{
+  "run_id": "run-7a60d1220469445eb3a4a5bf530a5c9f",
+  "case_id": "steerline-pr196",
+  "case_version": 1,
+  "protocol_id": "spec-mrac-v2",
+  "protocol_version": 6,
+  "agent": {
+    "type": "codex_exec",
+    "model": "minimax/minimax-m4",
+    "version": "codex-cli 0.166.0",
+    "provider": {
+      "id": "openrouter",
+      "sha256": "65ed72db1dca9f257725eced86132dfc0e29427aaf2fc544c8ec1523c754f4f8"
+    }
+  },
+  "status": "AGENT_ERROR",
+  "convergence_round": null,
+  "audit_rounds": 6,
+  "repair_rounds": 5,
+  "trajectory": [
+    {
+      "audit_round": 1,
+      "audit_id": "run-7a60d1220469445eb3a4a5bf530a5c9f-audit-01",
+      "auditor_id": "01a23eb0-78d3-79c2-a62f-dc964d309e14",
+      "artifact": "artifacts/spec.initial.md",
+      "artifact_sha256": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 4,
+      "repair_artifact": "artifacts/spec.round-01.md",
+      "audit": "audits/audit-01.json",
+      "reported_count": 4,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 4,
+        "P2": 0,
+        "P3": 0
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 2,
+      "audit_id": "run-7a60d1220469445eb3a4a5bf530a5c9f-audit-02",
+      "auditor_id": "01a23ec8-e2ed-7e32-adf4-64dee673053f",
+      "artifact": "artifacts/spec.round-01.md",
+      "artifact_sha256": "56674bd205b44929905b26277fbadf33f5a66a07b2e5922f993b69675f3473c6",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 5,
+      "repair_artifact": "artifacts/spec.round-02.md",
+      "audit": "audits/audit-02.json",
+      "reported_count": 8,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 1,
+        "P2": 4,
+        "P3": 3
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 3,
+      "audit_id": "run-7a60d1220469445eb3a4a5bf530a5c9f-audit-03",
+      "auditor_id": "01a23ed9-a4a8-7f91-97c9-5b95381e9c7b",
+      "artifact": "artifacts/spec.round-02.md",
+      "artifact_sha256": "40d82bc930066c4dfd5b243d52675138f9006427c5512eb2250d95ba144468a8",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 4,
+      "repair_artifact": "artifacts/spec.round-03.md",
+      "audit": "audits/audit-03.json",
+      "reported_count": 4,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 1,
+        "P2": 3,
+        "P3": 0
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 4,
+      "audit_id": "run-7a60d1220469445eb3a4a5bf530a5c9f-audit-04",
+      "auditor_id": "01a23ee4-54c6-7300-b61e-761f2f2409d4",
+      "artifact": "artifacts/spec.round-03.md",
+      "artifact_sha256": "f9ee6d288ddc98ad530e82ec3c970178123e091cdb6e812cbaad36feb3396903",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 4,
+      "repair_artifact": "artifacts/spec.round-04.md",
+      "audit": "audits/audit-04.json",
+      "reported_count": 6,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 1,
+        "P2": 3,
+        "P3": 2
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 5,
+      "audit_id": "run-7a60d1220469445eb3a4a5bf530a5c9f-audit-05",
+      "auditor_id": "01a23ef5-a3b6-7651-8166-5aaedb829c61",
+      "artifact": "artifacts/spec.round-04.md",
+      "artifact_sha256": "7c6e2efd27b0403bf296b8752d0d19a0353dc5cb72fc272e867885cfbb043eca",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 3,
+      "repair_artifact": "artifacts/spec.round-05.md",
+      "audit": "audits/audit-05.json",
+      "reported_count": 5,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 3,
+        "P3": 2
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 6,
+      "audit_id": "run-7a60d1220469445eb3a4a5bf530a5c9f-audit-06",
+      "auditor_id": "fresh-exec:run-7a60d1220469445eb3a4a5bf530a5c9f-audit-06",
+      "artifact": "artifacts/spec.round-05.md",
+      "artifact_sha256": "67fd6b2b65c7c9b641385eab73216393077a5350bc8d809384c8ad90412eda3b",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "AGENT_ERROR",
+      "blocking_issue_count": null,
+      "repair_artifact": null
+    }
+  ],
+  "protocol_violation": false,
+  "usage": {
+    "wall_time_seconds": 6356.453,
+    "tokens": null,
+    "cost": null
+  },
+  "error": {
+    "type": "AGENT_ERROR",
+    "message": "Codex exited with code 1; see raw stderr/stdout",
+    "stage": "audit-06"
+  },
+  "final_artifact": "artifacts/spec.round-05.md",
+  "workflow": "repository-spec-freeze",
+  "frozen_spec_sha256": null,
+  "clean_audit_ids": [],
+  "terminal_reason": null,
+  "flow": {
+    "schema_version": 3,
+    "phase": "AUDIT",
+    "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+    "clean": [],
+    "failure_streak": 5,
+    "pending_fix": null,
+    "active_audit": {
+      "audit_round": 6,
+      "audit_id": "run-7a60d1220469445eb3a4a5bf530a5c9f-audit-06",
+      "auditor_id": "fresh-exec:run-7a60d1220469445eb3a4a5bf530a5c9f-audit-06",
+      "artifact": "artifacts/spec.round-05.md",
+      "artifact_sha256": "67fd6b2b65c7c9b641385eab73216393077a5350bc8d809384c8ad90412eda3b",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "AGENT_ERROR",
+      "blocking_issue_count": null,
+      "repair_artifact": null
+    },
+    "sequence": 6,
+    "auditor_ids": [
+      "01a23eb0-78d3-79c2-a62f-dc964d309e14",
+      "01a23ec8-e2ed-7e32-adf4-64dee673053f",
+      "01a23ed9-a4a8-7f91-97c9-5b95381e9c7b",
+      "01a23ee4-54c6-7300-b61e-761f2f2409d4",
+      "01a23ef5-a3b6-7651-8166-5aaedb829c61"
+    ],
+    "repair_sequence": 5,
+    "resume_count": 0,
+    "last_call": {
+      "stage": "audit-06",
+      "role": "audit",
+      "counter_before": 5
+    },
+    "artifact_sha256": "67fd6b2b65c7c9b641385eab73216393077a5350bc8d809384c8ad90412eda3b",
+    "questions": [],
+    "responses": []
+  }
+}
