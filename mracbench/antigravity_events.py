@@ -11,6 +11,7 @@ class AntigravityMonitor(InvocationMonitor):
         self.thread_id = None
         self.result = None
         self.messages = {}
+        self.completed_messages = set()
         self.protocol_error = None
         self.initialized = False
 
@@ -37,13 +38,21 @@ class AntigravityMonitor(InvocationMonitor):
             index = str(step.get("step_index"))
             state = step.get("state")
             if step.get("step_type") == "agent_response":
+                if type(step.get("step_index")) is not int or step["step_index"] < 0:
+                    self.reject("Invalid Antigravity response step index")
+                    return
                 delta = step.get("text_delta", "")
                 if not isinstance(delta, str):
                     self.reject("Invalid Antigravity response delta")
                     return
                 self.messages[index] = self.messages.get(index, "") + delta
-                if state == "DONE" and self.messages[index]:
-                    self.final_message = self.messages[index]
+                if state == "DONE":
+                    self.completed_messages.add(index)
+                    # CLI result.response includes every response step in the turn,
+                    # including progress messages before intervening tool calls.
+                    self.final_message = "".join(
+                        self.messages[key] for key in sorted(self.completed_messages, key=int)
+                    )
             elif step.get("step_type") == "tool":
                 info = step.get("tool_info", {})
                 params = info.get("parameters", {})
@@ -81,6 +90,11 @@ class AntigravityMonitor(InvocationMonitor):
                 self.reject("Expected one fresh Antigravity turn")
             if self.result.get("status") != "SUCCESS":
                 self.failed = True
+            if any(
+                text and index not in self.completed_messages
+                for index, text in self.messages.items()
+            ):
+                self.reject("Antigravity response step did not complete")
             self.completed_at = now
 
     @property

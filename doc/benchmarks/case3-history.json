@@ -936,6 +936,37 @@
       "evidence": "[结果快照](case3-evidence/20261205T224655Z-steerline-pr196-9249f7ac.json)",
       "source": "result.json（完整原始日志未随仓库归档）",
       "display_model": "Gemini 4 Hydrogen High"
+    },
+    {
+      "run_id": "20261205T234218Z-steerline-pr196-e95c6d9c",
+      "batch_id": null,
+      "model": "claude-sonnet-5-5-high",
+      "provider": "antigravity",
+      "raw_status": "EXECUTION_ENVIRONMENT_ERROR",
+      "attempted_audits": 1,
+      "completed_audits": 1,
+      "repair_rounds": 1,
+      "wall_time_seconds": 183.297,
+      "reasoning_effort": "high",
+      "protocol_version": 7,
+      "harness_version": 3,
+      "conditions": {
+        "agent_type": "antigravity_cli",
+        "execution_profile": "isolated-mcp-only",
+        "cli_version": "1.5.25",
+        "code_sha256": "48e5d76dae5745e3d8a71b902371257bd7199c0863821212f0fed813e0422c7a",
+        "protocol_sha256": "edf055ba370302fa86cba06d714d8030871172f28dab4c3969a5ce1071f8cf10",
+        "windows_sandbox": null,
+        "max_audit_rounds": 8,
+        "timeout_seconds": 1800
+      },
+      "concurrency": 1,
+      "error_stage": "repair-01",
+      "error_type": "EXECUTION_ENVIRONMENT_ERROR",
+      "interruption_cause": "Antigravity third-party quota reached",
+      "evidence": "[结果快照](case3-evidence/20261205T234218Z-steerline-pr196-e95c6d9c.json)",
+      "source": "result.json（完整原始日志未随仓库归档）",
+      "display_model": "Claude Sonnet 5.5 High"
     }
   ]
 }

@@ -37,8 +37,10 @@ bench MCP 服务限定；固定仓库和修复 checkout 的前后校验保持原
 
 沿用 harness v3 的 `InvocationMonitor`：将官方 `init`、`step_update` 和
 `result` 事件转换为完成及工具监督信号。记录真实会话 ID，要求独立审计身份。
-单次调用必须恰好一个回合，init 模型必须匹配指定 slug；流式最终消息必须与
-result 回复一致。未结束工具、错误事件、缺失回复或模型不匹配不会算成功。
+单次调用必须恰好一个回合，init 模型必须匹配指定 slug；按数值步骤顺序拼接所有
+已完成的 `agent_response` 文本（包括工具调用之间的进度说明），与 `result.response`
+核对一致，不添加分隔符或改写原始文本。未完成的非空回复步骤也会拒绝。
+未结束工具、错误事件、缺失回复或模型不匹配不会算成功。
 完成后保留 30 秒收尾窗口，外层工具上限为 300 秒；MCP 服务配置的 45 秒
 调用上限保留，Antigravity 将同一上限也用于连接。整轮超时仍由 `--timeout`
 控制。所有强制清理、失败原因、工具年龄和调用 usage 都进入运行证据。
@@ -47,6 +49,7 @@ result 回复一致。未结束工具、错误事件、缺失回复或模型不�
 `antigravity-agent.md`。`invocation.json` 保存 harness 版本、实际命令、隔离
 配置及真实工作目录、执行 profile、会话 ID、工具监督和最终回复校验。
 额度耗尽不自动启用付费 AI credits（`useG1Credits: false`）。
+版本查询和阶段调用均关闭 CLI 自动更新，以免初始化时改变执行版本。
 
 Spec @7 允许完整包裹 JSON 的单层代码围栏，解包后仍执行原有严格 schema 和
 audit ID 校验；说明文字、多块、嵌套围栏和非法 JSON 继续拒绝。`needs_input`

@@ -115,6 +115,7 @@ class AntigravityExecAdapter:
         try:
             p = subprocess.run(
                 [*self.command(), "--version"],
+                env={**os.environ, "AGY_CLI_DISABLE_AUTO_UPDATE": "1"},
                 capture_output=True,
                 encoding="utf-8",
                 timeout=10,

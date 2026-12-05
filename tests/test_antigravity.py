@@ -101,6 +101,51 @@ def test_native_tool_or_unknown_server_is_a_protocol_error():
     assert monitor.protocol_error
 
 
+@pytest.mark.parametrize("response", ["进度。\n最终。", "最终。", "进度。\n篡改。"])
+def test_response_reconstructs_all_completed_steps_in_step_order(response):
+    monitor = AntigravityMonitor(0, "gemini-4-neon-high", {"mrac_repository": {}})
+    init(monitor)
+    step(monitor, 2, "ACTIVE", "agent_response", text_delta="进")
+    step(monitor, 2, "DONE", "agent_response", text_delta="度。\n")
+    step(monitor, 3, "DONE", tool_name="mcp_mrac_repository_repository_head")
+    step(monitor, 10, "DONE", "agent_response", text_delta="最终。")
+    monitor.observe(
+        {
+            "event": "result",
+            "result": {
+                "conversation_id": "fresh-id",
+                "num_turns": 1,
+                "status": "SUCCESS",
+                "response": response,
+            },
+        },
+        20,
+    )
+    assert monitor.final_message == "进度。\n最终。"
+    assert monitor.verifies(monitor.final_text) == (response == "进度。\n最终。")
+
+
+def test_unfinished_response_step_does_not_pass_using_an_earlier_complete_message():
+    monitor = AntigravityMonitor(0, "gemini-4-neon-high", {"mrac_repository": {}})
+    init(monitor)
+    step(monitor, 1, "DONE", "agent_response", text_delta="进度。")
+    step(monitor, 2, "ACTIVE", "agent_response", text_delta="未完成")
+    monitor.observe(
+        {
+            "event": "result",
+            "result": {
+                "conversation_id": "fresh-id",
+                "num_turns": 1,
+                "status": "SUCCESS",
+                "response": "进度。",
+            },
+        },
+        20,
+    )
+    assert not monitor.verifies(monitor.final_text)
+    assert "did not complete" in monitor.protocol_error
+
+
 def request(tmp_path):
     return AgentRequest(
         "test",
@@ -139,7 +184,7 @@ def test_config_enforces_single_model_readonly_and_only_eager_scoped_mcp(tmp_pat
 
 @pytest.mark.skipif(os.name != "nt", reason="Windows profile isolation")
 @pytest.mark.parametrize(
-    "mode", ["success", "hang", "pending", "missing", "failure", "tool-timeout"]
+    "mode", ["success", "multi-message", "hang", "pending", "missing", "failure", "tool-timeout"]
 )
 def test_real_subprocess_stream_supervision_and_profile_isolation(tmp_path, mode):
     stub = tmp_path / "stub.py"
@@ -161,13 +206,18 @@ def tool(state):
  emit({'event':'step_update','step_update':{'conversation_id':'new-session','step_index':2,
  'state':state,'step_type':'tool','tool_name':'mcp_mrac_repository_repository_head'}})
 mode=MODE
+if mode == 'multi-message':
+ emit({'event':'step_update','step_update':{'conversation_id':'new-session','step_index':1,
+ 'state':'DONE','step_type':'agent_response','text_delta':'progress; '}})
+ tool('ACTIVE'); tool('DONE')
 if mode in ('pending','tool-timeout'): tool('ACTIVE')
 if mode == 'tool-timeout': time.sleep(20)
 if mode != 'missing':
  emit({'event':'step_update','step_update':{'conversation_id':'new-session','step_index':3,
  'state':'DONE','step_type':'agent_response','text_delta':'complete'}})
  emit({'event':'result','result':{'conversation_id':'new-session','num_turns':1,
- 'status':'ERROR' if mode=='failure' else 'SUCCESS','response':'complete',
+ 'status':'ERROR' if mode=='failure' else 'SUCCESS',
+ 'response':('progress; ' if mode=='multi-message' else '')+'complete',
  'usage':{'input_tokens':20,'output_tokens':2}}})
 if mode == 'hang': time.sleep(20)
 """.replace("MODE", repr(mode)),
@@ -178,9 +228,11 @@ if mode == 'hang': time.sleep(20)
     )
     result = adapter.run(request(tmp_path))
     assert result.started
-    if mode in {"success", "hang"}:
+    if mode in {"success", "multi-message", "hang"}:
         assert result.success, result.error_message
-        assert result.final_text == "complete"
+        assert result.final_text == (
+            "progress; complete" if mode == "multi-message" else "complete"
+        )
         assert result.usage == {"input_tokens": 20, "output_tokens": 2}
         assert result.metadata["thread_id"] == "new-session"
         if mode == "hang":
