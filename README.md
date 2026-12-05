@@ -259,9 +259,11 @@ Spec @6 修复同时提供固定基线的仓库只读 MCP 与当前 Spec 的 UTF
 
 ## 历史测试结果
 
-- [case3 v1 · v2 / v3 历史成绩](doc/benchmarks/case3-history.md)：从可追溯台账生成，包含 Neon @7 的 Antigravity 结果，以及完成超过四次审计后中断的有效未收敛结果；执行条件单列分组。
+- [case3 v1 · v2 / v3 历史成绩](doc/benchmarks/case3-history.md)：从可追溯台账生成，包含 Neon、Hydrogen @7 的 Antigravity 结果，以及完成超过四次审计后中断的有效未收敛结果；执行条件单列分组。
 
 更新方式、收敛率口径及导入命令见 [case3 成绩台账说明](doc/benchmarks/case3-history-guide.md)。
+
+- [case3 v1 · Antigravity Sonnet 5.5 / Hydrogen / Spec @7 / harness v3 / high](doc/benchmarks/spec-v7-harness3-case3-sonnet55-hydrogen-results.md)：各运行一次；Hydrogen 8 次审计、4 次修复后收敛，Sonnet 首次修复因最终回复不一致返回 `EXECUTION_ENVIRONMENT_ERROR`，不计入有效成绩。
 
 - [case3 v1 · Antigravity / Spec @7 / harness v3 / high](doc/benchmarks/spec-v7-harness3-case3-antigravity-results.md)：围栏兼容调整后各重跑一次；Neon 4 次审计、2 次修复后收敛，Opus 5.5 因第三方模型额度 429 中断。
 

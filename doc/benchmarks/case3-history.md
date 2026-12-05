@@ -1,11 +1,12 @@
 # case3 v1 · harness v2 / v3 历史成绩
 
-有效测试 **21 次**，其中完整流程 17 次，符合门槛的中断 4 次。
+有效测试 **22 次**，其中完整流程 18 次，符合门槛的中断 4 次。
 
 | 模型 | 来源 | 执行条件 | 有效次数 | 收敛 / 未收敛（含中断） | 中断 | 平均时间 | 收敛率 | 平均完成审计次数 |
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | DeepSeek V4.1 Flash 1017 | deepseek | codex_exec / unelevated | 1 | 0 / 1 | 0 | 96.0 分钟 | 0%（0/1） | 8.0 |
 | DeepSeek V4.1 Flash（10-05） | deepseek | codex_exec / unelevated | 1 | 0 / 1 | 0 | 50.7 分钟 | 0%（0/1） | 6.0 |
+| Gemini 4 Hydrogen High | antigravity | antigravity_cli / isolated-mcp-only | 1 | 1 / 0 | 0 | 50.6 分钟 | 100%（1/1） | 8.0 |
 | Gemini 4 Neon High | antigravity | antigravity_cli / isolated-mcp-only | 1 | 1 / 0 | 0 | 55.1 分钟 | 100%（1/1） | 4.0 |
 | gpt-5.6-luna | openai | codex_exec / unelevated | 1 | 0 / 1 | 0 | 56.3 分钟 | 0%（0/1） | 6.0 |
 | gpt-5.6-sol | openai | codex_exec / unelevated | 1 | 1 / 0 | 0 | 22.7 分钟 | 100%（1/1） | 4.0 |
@@ -29,6 +30,7 @@
 |---|---|---|---|---|---:|---:|---:|---|---|
 | `run-4e15e1e82db2403aab37a29967392a7f` | DeepSeek V4.1 Flash 1017 | codex_exec / unelevated | 未收敛 | NON_CONVERGED | 8 / 8 | 6 | 96.0 分钟 | @5 / v2 | [历史汇总快照](spec-v5-harness2-case3-all-results.json) |
 | `run-8a9fa5b3f8c34609af1292cd867457c0` | DeepSeek V4.1 Flash（10-05） | codex_exec / unelevated | 未收敛 | PAUSED | 6 / 6 | 6 | 50.7 分钟 | @5 / v2 | [历史汇总快照](spec-v5-harness2-case3-all-results.json) |
+| `20261205T224655Z-steerline-pr196-9249f7ac` | Gemini 4 Hydrogen High | antigravity_cli / isolated-mcp-only | 收敛 | CONVERGED | 8 / 8 | 4 | 50.6 分钟 | @7 / v3 | [结果快照](case3-evidence/20261205T224655Z-steerline-pr196-9249f7ac.json) |
 | `20261204T033534Z-steerline-pr196-698bd6bc` | Gemini 4 Neon High | antigravity_cli / isolated-mcp-only | 收敛 | CONVERGED | 4 / 4 | 2 | 55.1 分钟 | @7 / v3 | [结果快照](case3-evidence/20261204T033534Z-steerline-pr196-698bd6bc.json) |
 | `run-8e03ce8a5f7a4cdda80ac0ac213ee3ac` | gpt-5.6-luna | codex_exec / unelevated | 未收敛 | PAUSED | 6 / 6 | 6 | 56.3 分钟 | @5 / v2 | [历史汇总快照](spec-v5-harness2-case3-all-results.json) |
 | `run-321dc516c30e4cfca3d9dc3cb2d2438f` | gpt-5.6-sol | codex_exec / unelevated | 收敛 | CONVERGED | 4 / 4 | 2 | 22.7 分钟 | @5 / v2 | [历史汇总快照](spec-v5-harness2-case3-all-results.json) |

@@ -1,0 +1,118 @@
+{
+  "run_id": "20261205T223833Z-steerline-pr196-24648cee",
+  "case_id": "steerline-pr196",
+  "case_version": 1,
+  "protocol_id": "spec-mrac-v2",
+  "protocol_version": 7,
+  "agent": {
+    "type": "antigravity_cli",
+    "model": "claude-sonnet-5-5-high",
+    "version": "1.5.25"
+  },
+  "status": "EXECUTION_ENVIRONMENT_ERROR",
+  "convergence_round": null,
+  "audit_rounds": 1,
+  "repair_rounds": 1,
+  "trajectory": [
+    {
+      "audit_round": 1,
+      "audit_id": "20261205T223833Z-steerline-pr196-24648cee-audit-01",
+      "auditor_id": "9b766aa6-4e84-4d33-9c1b-1fa8cce4c730",
+      "artifact": "artifacts/spec.initial.md",
+      "artifact_sha256": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 5,
+      "repair_artifact": null,
+      "audit": "audits/audit-01.json",
+      "reported_count": 6,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 2,
+        "P2": 3,
+        "P3": 1
+      },
+      "clean_streak": 0
+    }
+  ],
+  "protocol_violation": false,
+  "usage": {
+    "wall_time_seconds": 500.718,
+    "tokens": null,
+    "cost": null
+  },
+  "error": {
+    "type": "EXECUTION_ENVIRONMENT_ERROR",
+    "message": "Antigravity final response or tool completion could not be verified",
+    "stage": "repair-01"
+  },
+  "final_artifact": "artifacts/spec.initial.md",
+  "workflow": "repository-spec-freeze",
+  "frozen_spec_sha256": null,
+  "clean_audit_ids": [],
+  "terminal_reason": null,
+  "flow": {
+    "schema_version": 3,
+    "phase": "FIX",
+    "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+    "clean": [],
+    "failure_streak": 1,
+    "pending_fix": {
+      "audit_id": "20261205T223833Z-steerline-pr196-24648cee-audit-01",
+      "findings": [
+        {
+          "finding_id": "F1",
+          "severity": "P1",
+          "title": "The #71 contract has no values for the config-derived data the console reads, and the Spec names no owner to add them",
+          "evidence": "The Spec (必须交付 1–2) requires the console to consume only #71 pure values and to remove all use of Config. The code at 6dce3cf1 shows the console reads far more from `steerline.Config` than the #71 contract carries. `internal/steerline/clientcontracts/client.go` ProjectRef has only Key/Name/ConfigPath/Identity/RunDir. The console `ProjectRef` in `console/source.go` L19-32 also has Config, ApplicationHome/Bin, Error and Conflict. Config reads in the console: `ref.Config.TaskAuthority` (model.go L409, view.go L329), `WorkflowProtocol` (view.go L930), `ShutdownGrace` (view.go L800), `DefaultProfileID()` (model_control.go L67), `LoadedConfigDigest()` (execution_profile.go L33-34), `AvailableExecutionProfiles()` and `ResolveExecutionProfile(...)` (profile_choice.go L22, L55, L71; model_control.go L170-173). Project discovery and config selection use `ConfigSource.ConfigFiles/LoadConfig/ApplicationPaths` (source.go L42-46). A search of `clientcontracts` and `steerlineclient` for 'Profile' finds only ControlPayload.ExecutionProfileID/Digest and `StartTaskPayload`. There is no non-secret profile summary, no supported/unsupported reason, no config-digest match field beyond ServiceConnection.ConfigMatched, no task-authority or shutdown-grace value, no project-discovery contract, and no Error/Conflict on ProjectRef. The #71 Spec table lists 'non-secret profile summary' as a capability, but the delivered `clientcontracts` has no such type. #72 says it neither changes shared DTOs nor moves ownership, and the constraints file gives `clientcontracts` to #71, so the Spec does not say whether #72 adds these types or where. It is not implementable as written without an explicit owner and list of the missing pure values."
+        },
+        {
+          "finding_id": "F2",
+          "severity": "P1",
+          "title": "The Spec requires server-side eligibility and reasons for buttons and keys, but the available contract only offers UI-side guards and a decision-only check",
+          "evidence": "Spec 必须交付 3 says buttons and shortcuts must use server-side eligibility/reason and that the UI must keep no second qualification rule. In the repository, `console/model_control.go` `candidateActionReason` (L262-290) computes start eligibility locally from freshness, config mismatch, Conflict, DispatchMode, DispatchPaused and `hasCapability`. `candidateFreshness` (source.go L158-160) calls `steerlineclient.CandidateFreshness`. That function's comment says it is 'a display/input guard, not center authorization' (`internal/steerlineclient/eligibility.go` L12-13). The `clientcontracts` ports expose only `DecisionPort.Eligibility(ctx,*contracts.Run) error` plus `ControlPort.Submit/Receipt/Request/Stop`. There is no eligibility or reason query for start_task, set_dispatch_mode, pause/resume or stop_service. The Spec also forbids the console from importing the default adapter (`steerlineclient`), which `source.go` L16 imports today. The Spec does not say where the freshness/qualification logic moves to, or whether a new service-side eligibility contract is added. The two readings contradict each other (a #71 change versus 'UI keeps its local reason rules'), and CM72-1/CM72-2 cannot be checked against this wording."
+        },
+        {
+          "finding_id": "F3",
+          "severity": "P2",
+          "title": "Console recovery inspection opens the central implementation through the root package and is not covered by the Spec",
+          "evidence": "`console/model_control.go` L119-122 (`inspectSelectedRecovery`) runs `steerline.InspectRecovery(ctx, ref.Config, runID)` from the UI command. This is a root-package call with a `Config` that opens central state, and it is exactly the default I/O the Spec wants removed (必须交付 1–2). The Spec names only files, database, config, project identity, process probing, and control/answer submission. `clientcontracts` has no recovery-report type or port (its types are ProjectRef, ProjectSnapshot, LogBatch, Control*, Decision*, Reader, TaskCommands, Resources, etc.). `ref.Config` is also used here to build the report. Without a stated replacement, the 'zero forbidden dependency' acceptance (CM72-1) is either not reachable or forces an unspecified new contract."
+        },
+        {
+          "finding_id": "F4",
+          "severity": "P2",
+          "title": "The UI decides decision-resume support by interpreting the execution directory, against 必须交付 2",
+          "evidence": "`console/view.go` L765-770 (`decisionAnswerAvailability`) uses `state.ref.Config.ExecutionDirectory` and `.ResolveIdentity(steerline.ExecutionRegistrationKey{Backend, Protocol, Agent})` to report 'original backend/protocol does not support decision resume'. L762 also compares `run.WorkflowVersion` to `steerline.WorkerFlowVersion`. Spec 必须交付 2 says the UI consumes 'fixed identity / support reason' and must not interpret implementation config. Spec 必须交付 3 requires server-side reasons. The Spec does not say that this support check is moved into the adapter or into `DecisionPort.Eligibility`. It also does not say how `WorkerFlowVersion` and `NewControlRequestID` (model_control.go L95, L178) are obtained once the root import is banned. Left unspecified, these remain root-package dependencies."
+        },
+        {
+          "finding_id": "F5",
+          "severity": "P2",
+          "title": "The test migration plan does not account for config-bound console tests or the steerlineapp tests that use the bridge types",
+          "evidence": "Spec 必须交付 5 and CM72-2 require neutral-fake unit tests and forbid dropping product assertions. The current console tests depend on central types: `composition_fixture_test.go` imports `steerline`, `processhost` and `publication` and builds `steerline.NewExecutionDirectory`, `ExecutionRegistration` and `c.BindApplicationConfig`. `profile_choice_test.go` L30 and L56 assert `ref.Config.ResolveExecutionProfile` results. `console_test.go` sets `ref.Config.WorkflowProtocol/TaskAuthority/ExecutableTypes` and uses `steerline.ServiceState`. `internal/steerlineapp/client_project_test.go` L81-130 builds `console.ProjectRef{Config: cfg}` and calls `console.FileQuerySource{Factory}.ReadProject`; `steerlineapp/console.go` L11 uses `console.FileQuerySource/FileControlClient`. The deleted bridge types are therefore used by the app-layer tests as well. The Spec has no old-to-new mapping saying which config-resolution assertions move to steerlineapp or the adapter and which stay in the console as fake-driven display tests. That leaves 'keep the assertions' and 'remove Config/processhost imports' in conflict for these cases."
+        },
+        {
+          "finding_id": "F6",
+          "severity": "P3",
+          "title": "The dependency guard named in the Spec does not currently scan the console, and the Spec does not say where the check is added",
+          "evidence": "Spec 必须交付 5 and CM72-3 say to attach the dependency check to the 'existing guard/quick'. The only such guard found is `internal/steerlineapp/client_boundary_test.go` `TestCM71ProductDependencyBoundary`. It scans only `../steerline/clientcontracts` and `../steerlineclient`, skips `_test.go` files (L24), and its `go list -deps` check covers only clientcontracts. The `/console` path appears there only as a forbidden import (L36). CM72-1 requires zero forbidden dependencies across all console production and test sources, including `_test.go`, and checking all build tags. No existing check does that, and the Spec does not say which guard is extended or that test files are included. This is a gap, not a conflict, but it leaves CM72-1 and CM72-3 unverifiable as written."
+        }
+      ],
+      "before_sha256": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be"
+    },
+    "active_audit": null,
+    "sequence": 1,
+    "auditor_ids": [
+      "9b766aa6-4e84-4d33-9c1b-1fa8cce4c730"
+    ],
+    "repair_sequence": 1,
+    "resume_count": 0,
+    "last_call": {
+      "stage": "repair-01",
+      "role": "repair",
+      "counter_before": 0
+    },
+    "artifact_sha256": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be",
+    "questions": [],
+    "responses": []
+  }
+}
