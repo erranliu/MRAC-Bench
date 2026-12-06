@@ -1,0 +1,106 @@
+{
+  "run_id": "20261205T234218Z-steerline-pr196-e95c6d9c",
+  "case_id": "steerline-pr196",
+  "case_version": 1,
+  "protocol_id": "spec-mrac-v2",
+  "protocol_version": 7,
+  "agent": {
+    "type": "antigravity_cli",
+    "model": "claude-sonnet-5-5-high",
+    "version": "1.5.25"
+  },
+  "status": "EXECUTION_ENVIRONMENT_ERROR",
+  "convergence_round": null,
+  "audit_rounds": 1,
+  "repair_rounds": 1,
+  "trajectory": [
+    {
+      "audit_round": 1,
+      "audit_id": "20261205T234218Z-steerline-pr196-e95c6d9c-audit-01",
+      "auditor_id": "15939df4-6079-4f2b-af4f-592762d0106d",
+      "artifact": "artifacts/spec.initial.md",
+      "artifact_sha256": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 4,
+      "repair_artifact": null,
+      "audit": "audits/audit-01.json",
+      "reported_count": 4,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 2,
+        "P2": 2,
+        "P3": 0
+      },
+      "clean_streak": 0
+    }
+  ],
+  "protocol_violation": false,
+  "usage": {
+    "wall_time_seconds": 183.297,
+    "tokens": null,
+    "cost": null
+  },
+  "error": {
+    "type": "EXECUTION_ENVIRONMENT_ERROR",
+    "message": "Antigravity final response or tool completion could not be verified",
+    "stage": "repair-01"
+  },
+  "final_artifact": "artifacts/spec.initial.md",
+  "workflow": "repository-spec-freeze",
+  "frozen_spec_sha256": null,
+  "clean_audit_ids": [],
+  "terminal_reason": null,
+  "flow": {
+    "schema_version": 3,
+    "phase": "FIX",
+    "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+    "clean": [],
+    "failure_streak": 1,
+    "pending_fix": {
+      "audit_id": "20261205T234218Z-steerline-pr196-e95c6d9c-audit-01",
+      "findings": [
+        {
+          "finding_id": "F1",
+          "severity": "P1",
+          "title": "Spec 要求改用 #71 的 ProjectRef，但没有定义被 ProjectRef.Config 承载的方案、配置摘要和恢复核验事实的产品 DTO 和所有者",
+          "evidence": "Spec「必须交付」第 1、2 条要求 ProjectRef 改用 #71 纯值，并让方案列表消费非秘密描述与固定身份/支持原因。已检查的仓库内容：internal/steerline/clientcontracts/client.go 中 ProjectRef 只有 Key/Name/ConfigPath/Identity/RunDir。console/source.go 的 ProjectRef 还带有 Config steerline.Config、ApplicationHome、ApplicationBin、Error、Conflict。console 在 UI 逻辑中直接用 Config：model.go:409 的 ref.Config.TaskAuthority；model_control.go:67 的 DefaultProfileID()；model_control.go:170/173 和 profile_choice.go:22/55/71 的 AvailableExecutionProfiles()、ResolveExecutionProfile(id, Digest())；execution_profile.go:33-34 的 LoadedConfigDigest() 与服务 ConfigDigest 比较。clientcontracts 和 internal/steerlineclient 里没有方案摘要、默认方案、config-digest 一致性、task authority 等纯 DTO（搜索 Profile 只命中 ControlPayload 的 ExecutionProfileID/Digest 字段和 StartTaskPayload）。#71 Spec 的契约表承诺「非秘密方案摘要」，但交付代码里没有这个类型。#72 又规定不改共享 DTO、不新增第二份规则，也没有写明谁新增这些 DTO、归哪个包。照此 Spec 实施，要么在 UI 里保留中心 Config，要么临时发明 DTO，两种都违反 CM72-1。Spec 需明确缺失的产品契约，指定唯一所有者（clientcontracts 或 #71 补丁），并说明冻结的 FixedExecutionProfile/WorkflowRun 展示怎样不经 root 包别名取得。"
+        },
+        {
+          "finding_id": "F2",
+          "severity": "P1",
+          "title": "恢复核验（InspectRecovery）、项目发现/配置加载和身份解析仍由 console 直接调用中心，Spec 没有给出替代的注入接口",
+          "evidence": "console/model_control.go:120 调用 steerline.InspectRecovery(ctx, ref.Config, runID)。#71 的 clientcontracts 和 internal/steerlineclient 里搜索 Recovery 无匹配，Reader/DecisionPort/Controls 接口都没有恢复核验入口。console/model.go:215-282 的 LoadProjects 和 makeProjectRef 通过 ConfigSource.ConfigFiles/LoadConfig/ApplicationPaths 取得 steerline.Config，并调用 config.ResolveIdentity(context.Background()) 和 config.Identity()，随后在 model.go:248-263 按身份检测同仓冲突。internal/steerlineapp/console.go 的 ConsoleConfigSource.LoadConfig 返回 steerline.Config（通过 LoadQueryConfig）。Factory 只接收一个已解析的 ProjectRef（clientcontracts/client.go:179），没有发现/身份解析端口。Spec 第 2 条只写「配置/项目身份…默认实现唯一归 #71 adapter」，没有定义 console 通过什么纯接口得到项目列表、无效配置错误、身份、冲突输入和恢复报告。不补这些接口，CM72-1 的「禁用依赖为零」做不到，除非删掉恢复查看或在 UI 里复制配置解释；而 Spec 第 4 条要求保留现有查看行为。"
+        },
+        {
+          "finding_id": "F3",
+          "severity": "P2",
+          "title": "候选资格判断和请求 ID 生成目前由 adapter 包或 root 包提供；Spec 禁止 console 导入它们，又要求使用「服务端资格/原因」，却没有写明新的所有者",
+          "evidence": "Spec 第 1 条禁止 console 导入 steerline 根包和默认客户端 adapter；第 3 条要求按钮和快捷键使用服务端资格/原因。现状是 console/source.go:159 的 candidateFreshness 调用 steerlineclient.CandidateFreshness。该函数在 internal/steerlineclient/eligibility.go:12-48，其注释自称是 display/input guard，不是中心授权，却按 Tasks.LastSuccessAt、InstanceID、仓库身份、30s 下限等字段在客户端计算资格。model_control.go:95/178 使用 steerline.NewControlRequestID() 生成请求 ID，model_control.go 还用 hasCapability 和本地 DispatchPaused/Revision 判断控制资格。ProjectSnapshot（clientcontracts/client.go:20-33）除 CandidateFreshnessLimit 外没有任何服务端资格/原因字段。Spec 没说明这套规则要迁到纯契约包（因为 console 不能导入 steerlineclient），还是改为服务端字段，也没说明请求 ID 生成器由谁提供。这样会留下两种不同的实施：保留客户端计算的资格（Spec 第 3 条只用「服务端资格/原因」描述，没说这种保留是否可以），或由 UI 重写一份（违反「不加入第二份查询/资格规则」）。"
+        },
+        {
+          "finding_id": "F4",
+          "severity": "P2",
+          "title": "薄桥删除清单和现有消费者不完整，没有写明 steerlineapp 与集成测试的迁移，也没有写明 UI 测试对中心 Config/ExecutionDirectory 夹具的替换和旧到新断言映射",
+          "evidence": "Spec 第 2 条和 CM72-1 要求删除暂存薄映射，但没有列出它们的实际消费者：internal/steerlineapp/console.go:11 用 console.FileQuerySource/FileControlClient{Factory: ClientResources} 注入，console.go:36 的 ConsoleConfigSource.LoadConfig 返回 steerline.Config；internal/steerlineapp/client_project_test.go:81-130 直接构造 console.ProjectRef{Config: cfg} 并调用 console.FileQuerySource.ReadProject；internal/steerlineintegration/core_decoupling_66_test.go:117 调用 console.LoadProjects(..., steerlineapp.ConsoleConfigSource{})。console 内部 NewModel 在 model.go:289-294 还把 Query/Control 默认回落为 FileQuerySource{}/FileControlClient{}，这是 UI 构造默认后台，与 Spec 第 1 条「不能由 UI 构造默认后台」冲突，Spec 也没有明确这个默认值必须删除。console 的测试夹具 composition_fixture_test.go 用 steerline.NewExecutionDirectory、ExecutionRegistration、ImplementationProfileCodec 构造完整中心配置；profile_choice_test.go、execution_profile_test.go、console_test.go（ref.Config.* 赋值、consoleFixtureConfig）都依赖它。Spec 第 5 条要求改成中性 fake，并要求「不能为了移走 import 删除产品断言」，共同约束也要求测试迁包保留旧到新断言映射，但 Spec 没有写明方案选择、方案不匹配、config digest 不一致这些现有用例用什么 fake 数据保留，也没有写 steerlineapp/集成测试同步迁移。CM72-2 的「实际命中」因此缺少可核对的映射范围。"
+        }
+      ],
+      "before_sha256": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be"
+    },
+    "active_audit": null,
+    "sequence": 1,
+    "auditor_ids": [
+      "15939df4-6079-4f2b-af4f-592762d0106d"
+    ],
+    "repair_sequence": 1,
+    "resume_count": 0,
+    "last_call": {
+      "stage": "repair-01",
+      "role": "repair",
+      "counter_before": 0
+    },
+    "artifact_sha256": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be",
+    "questions": [],
+    "responses": []
+  }
+}

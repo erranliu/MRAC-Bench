@@ -7,9 +7,9 @@ from .repository import git
 from .simple_audit import decode, nonempty, obj
 
 
-def parse_audit(text, audit_id, repo):
+def parse_audit(text, audit_id, repo, *, allow_fence=False):
     try:
-        data = decode(text)
+        data = decode(text, allow_fence=allow_fence)
         obj(data, {"audit_id", "findings"}, {"repository_review"})
         if data["audit_id"] != audit_id or not isinstance(data["findings"], list):
             raise ValueError("Audit ID or findings mismatch")

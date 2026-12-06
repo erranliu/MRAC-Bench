@@ -4,6 +4,13 @@
 `raw/<stage>/invocation.json` 保存 `harness_version: 3`、实际命令和执行条件。
 整轮上限仍使用原有 `timeout_seconds`，case3 实验设为 1800 秒。
 
+原生 Windows 的 `antigravity_cli` 执行器复用此监督器，通过官方 stream-json
+事件适配完成及 MCP 工具信号；使用隔离的 MCP 执行条件，与 Codex 分开记录。
+配置、限制和证据说明见 [Antigravity 接入](Antigravity.md)。
+
+Spec @7 增加结构化 JSON 的完整单层围栏兼容，属于协议解析规则变化，外层监督
+仍为 harness v3。@6 及以前保留纯 JSON 规则；原始回复、错误状态和旧成绩不回写。
+
 ## 完成检测与收尾
 
 runner 实时读取 JSONL，检测 `turn.completed`。完成后最多等待 30 秒，且不超过

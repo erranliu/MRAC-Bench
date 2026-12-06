@@ -2,7 +2,7 @@
 
 MRAC Bench 在固定任务与仓库快照上，让模型进行多轮独立审计和修复，并记录能否达到协议定义的收敛状态。评测结果同时反映模型的审计与修复能力，以及模型的防御偏好，也就是它倾向于把哪些风险列为需要修复的问题。
 
-当前支持四个并存协议：默认的 `spec-mrac-v2@6` 原样复制输入 Spec，每轮结合固定仓库审计，所有发现直接进入修复，无裁决阶段；`spec-mrac-v1` 保留生成 implementation Spec 的旧流程；`spec-flow-simple-v1@14` 保留初始化审计后纯 Spec 冻结的流程，接受项进入修复，不支持 BLOCKED；`exec-mrac-v1` 按显式选定的 Spec 实施代码，对照完整 diff 审计并修复。两个现行 Spec flow 的修复阶段都在每次 run 专用的隔离项目 checkout 中直接编辑 Spec 文件。协议契约、选择与维护规则见 [并存协议管理](doc/Protocols.md)。
+当前支持四个并存协议：默认的 `spec-mrac-v2@7` 原样复制输入 Spec，每轮结合固定仓库审计，所有发现直接进入修复，无裁决阶段；`spec-mrac-v1` 保留生成 implementation Spec 的旧流程；`spec-flow-simple-v1@14` 保留初始化审计后纯 Spec 冻结的流程，接受项进入修复，不支持 BLOCKED；`exec-mrac-v1` 按显式选定的 Spec 实施代码，对照完整 diff 审计并修复。两个现行 Spec flow 的修复阶段都在每次 run 专用的隔离项目 checkout 中直接编辑 Spec 文件。协议契约、选择与维护规则见 [并存协议管理](doc/Protocols.md)。
 
 case 与 protocol 独立，在运行时组合。不传 `--protocol` 时使用运行层默认的 `spec-mrac-v2`；显式指定时使用所选协议。case 不需要协议字段，旧 case 中残留的 `protocol` 字段不参与选择。
 
@@ -32,6 +32,13 @@ uv run python -m mracbench run --case psf__requests-1963 --protocol spec-mrac-v1
 ```
 
 默认 OpenAI provider 下，模型名称必须是当前 Codex 账户可用的模型。建议显式指定 `--model`，以便准确记录实验条件。未指定时使用 Codex 内置默认模型，并在结果中记录 `model: null`；不会继承用户 config 中的模型或执行配置。外部 Responses provider 使用 `--provider-file` 和其服务支持的明确模型名，见[Provider 接入](doc/Providers.md)。
+
+原生 Windows 也可使用官方 Antigravity CLI 执行 `spec-mrac-v2@7`（并兼容历史 @6），例如
+`--agent-backend antigravity --model gemini-4-neon-high --reasoning-effort high`。
+其 MCP 执行条件、独立运行与恢复方式见 [Antigravity 接入](doc/Antigravity.md)。
+
+Spec @7 接受完整包裹 JSON 的单层 Markdown 代码围栏，再执行原有严格字段、ID 和
+仓库证据校验；不提取混杂说明文字中的 JSON。历史 @6 及以前的输出接受规则保持不变。
 
 内置 case 来自 [SWE-bench Lite](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite)，固定 Requests 的 commit `110048f9837f8441ea536804115e80b69f400277`。只需读取目标源码，不安装或运行目标仓库的依赖和测试。
 
@@ -252,9 +259,19 @@ Spec @6 修复同时提供固定基线的仓库只读 MCP 与当前 Spec 的 UTF
 
 ## 历史测试结果
 
-- [case3 v1 · v2 / v3 历史成绩](doc/benchmarks/case3-history.md)：从可追溯台账生成，包含完成超过四次审计后中断的有效未收敛结果。
+- [case3 v1 · v2 / v3 历史成绩](doc/benchmarks/case3-history.md)：从可追溯台账生成，包含 Neon、Hydrogen @7 的 Antigravity 结果，以及完成超过四次审计后中断的有效未收敛结果；执行条件单列分组。
 
 更新方式、收敛率口径及导入命令见 [case3 成绩台账说明](doc/benchmarks/case3-history-guide.md)。
+
+- [case3 v1 · Sonnet 5.5 回复校验修复后重跑](doc/benchmarks/spec-v7-harness3-case3-sonnet55-rerun-results.md)：确认旧 `final_text_mismatch` 是适配器只比较末段回复造成的误报，修复并验证后重跑；本次回复匹配通过，但修复阶段因第三方额度耗尽中断，不计有效成绩。
+
+- [case3 v1 · Antigravity Sonnet 5.5 / Hydrogen / Spec @7 / harness v3 / high](doc/benchmarks/spec-v7-harness3-case3-sonnet55-hydrogen-results.md)：各运行一次；Hydrogen 8 次审计、4 次修复后收敛，Sonnet 首次修复因最终回复不一致返回 `EXECUTION_ENVIRONMENT_ERROR`，不计入有效成绩。
+
+- [case3 v1 · Antigravity / Spec @7 / harness v3 / high](doc/benchmarks/spec-v7-harness3-case3-antigravity-results.md)：围栏兼容调整后各重跑一次；Neon 4 次审计、2 次修复后收敛，Opus 5.5 因第三方模型额度 429 中断。
+
+- [case3 v1 · Antigravity Opus 5.5 High / Spec @6 / harness v3](doc/benchmarks/spec-v6-harness3-case3-antigravity-opus55-results.md)：单次运行，第 1 次审计因 JSON 代码围栏返回 `AUDIT_INVALID`，未进入修复。
+
+- [case3 v1 · Neon High / Spec @6 / harness v3](doc/benchmarks/spec-v6-harness3-case3-neon-results.md)：Antigravity MCP 执行条件下的单次运行，3 次审计、2 次修复，第 3 次因 JSON 代码围栏返回 `AUDIT_INVALID`。
 
 - [case3 v1 · v2 / v3 合并有效成绩](doc/benchmarks/case3-v2-v3-valid-results.md)：15 次完整流程的模型汇总。
 - [case3 v1 · Spec v6 / harness v3 成绩](doc/benchmarks/spec-v6-harness3-case3-results.md)：5 次正式运行及逐轮发现。

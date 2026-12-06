@@ -13,7 +13,7 @@ Spec、Plan 和验收报告保留为历史设计记录。
 
 | ID | version | workflow | 输入含义 | 起点 | 收敛含义 |
 |---|---:|---|---|---|---|
-| `spec-mrac-v2` | 6 | `repository-spec-freeze`（默认） | 待审计的原始 Spec | 原样复制，直接仓库审计 | 同一 Spec 与基线上两次独立空 findings 审计 |
+| `spec-mrac-v2` | 7 | `repository-spec-freeze`（默认） | 待审计的原始 Spec | 原样复制，直接仓库审计 | 同一 Spec 与基线上两次独立空 findings 审计 |
 | `spec-mrac-v1` | 1 | `generate-audit-repair` | 原始任务 | 生成 implementation Spec | 同一产物连续两次无 blocking issue |
 | `spec-flow-simple-v1` | 14 | `spec-init-freeze` | 待审计的原始 Spec | 原样复制输入 Spec，初始化审计 | 同一 Spec 字节连续两次经裁决的冻结 clean |
 | `exec-mrac-v1` | 1 | `exec-mrac` | 显式选定的执行 Spec | 独立可写 checkout 中实施代码 | 同一 Spec、基线和完整产品候选快照连续两轮零问题 |
@@ -212,7 +212,7 @@ spec-mrac-v2，只有显式选择 exec-mrac-v1 才进入可写阶段。
 
 ## 默认协议：spec-mrac-v2
 
-当前修订为 `spec-mrac-v2@6`，参考 1df0 checkout 的
+当前修订为 `spec-mrac-v2@7`，参考 1df0 checkout 的
 `.codex/skills/mrac-spec/SKILL.md`、`scripts/mracspec.py` 和
 `references/controller.md`，固定来源 commit 为
 `a21a921d4ed9039bce606b35e1c3267a0dea0de6`。来源和 Bench 状态版本均为 3；
@@ -248,6 +248,14 @@ CLI 禁用自动用户配置/规则加载。Spec 引用其他版本时，在 cas
 每次 CLI 审计创建新会话，记录 `thread_id`；已记录的审计会话 ID 不能复用。
 原始模型输出保存在 raw 中，合法审计记录不改写 finding 内容，runner 分配 F1、F2 等内部 ID。
 无效 JSON 保持 AUDIT_INVALID，不自动纠正或转换成 clean。
+
+@7 接受完整包裹整份 JSON 的一层 Markdown 围栏（首行是三个反引号，可带 `json`
+语言标记，末行是三个反引号），允许围栏外空白；解包后仍执行相同的 JSON 唯一键、
+字段集合、audit ID、severity、非空内容及可选仓库证据检查。围栏前后带说明、多个
+代码块、嵌套围栏、未知语言标记或非法 JSON 均拒绝。提示词仍优先要求纯 JSON；
+原始回复不改写，仅将通过校验的对象保存到 audits。修复阶段的结构化 `needs_input`
+响应也采用此规则，仍拒绝同时修改 Spec 和请求输入。@6 及以前继续按保存的策略
+严格解析纯 JSON，不回写旧错误状态，不把旧回复补算为 clean。
 @4 的审计通过固定仓库只读 MCP 查询 HEAD 并读取相关文件；runner 核对实际成功的工具事件，缺少固定 HEAD 或文件读取证据时返回 `REPOSITORY_ACCESS_ERROR`。@2/@3 的冻结快照仍使用原来的仓库读取方式。
 
 ### 直接 FIX 和必要输入
@@ -259,7 +267,8 @@ CLI 禁用自动用户配置/规则加载。Spec 引用其他版本时，在 cas
 版本，修复候选必须从 Spec MCP 读取。不会把 MCP 路径当成访问其他工作区的授权。
 保留原有 Spec-only 修改范围校验，没有增加强制读取清单或独立裁决调用。
 已保存 @2–@5 的修复工具集继续由各自修订选择，@5 不会因默认升级获得这些工具。
-严格 JSON、双 clean、六轮暂停、8 轮预算及末轮不修复规则沿用 @5。
+@6 的严格纯 JSON、双 clean、六轮暂停、8 轮预算及末轮不修复规则沿用 @5。
+@7 仅增加上述单层围栏的解包，内部严格 JSON 校验和其余规则保持不变。
 
 审计记录成功即完成本轮：有发现则所有 P0–P3 直接进入 FIX，无接受、驳回、暂缓或
 exception 分类。修复输入为 `findings`，待修复项存为 `pending_fix.findings`。
@@ -566,6 +575,11 @@ accepted P3 也会触发修复，因此不能只用这个数推断 clean。`defe
 产物和审计范围不同，不能把两个协议的“收敛轮数”当作同一标尺直接排名。
 
 ## 变更记录
+
+- 2026-12-04：`spec-mrac-v2@7` 为审计和修复 `needs_input` JSON 增加完整单层围栏兼容。
+  不提取带说明文字或多个代码块的 JSON，不修补非法 JSON；原有 schema、ID、证据、
+  预算与收敛校验保持不变。@6 及以前使用冻结策略，原始回复和旧成绩不改写。
+  harness 继续为 v3；Antigravity 支持 @6/@7。
 
 - 2026-10-24：`spec-mrac-v2@6` 修复阶段补齐固定基线的仓库只读 MCP，优先通过
   Spec MCP 修改当前候选，区分固定基线与修复 checkout。harness v3 增加未结束工具

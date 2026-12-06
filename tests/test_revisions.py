@@ -59,7 +59,8 @@ def test_simple_revision_contracts(
         (4, True, True, True, False),
         (5, True, True, True, False),
         (6, True, True, True, True),
-        (7, False, True, True, True),
+        (7, True, True, True, True),
+        (8, False, True, True, True),
     ],
 )
 def test_repository_revisions(version, executable, checkout, mcp, repair_mcp):
@@ -70,6 +71,8 @@ def test_repository_revisions(version, executable, checkout, mcp, repair_mcp):
     assert policy.repository_repair_mcp == repair_mcp
     assert policy.historical_repository_review == (version == 1)
     assert policy.finish_last_audit_repair == (version < 5)
+    assert policy.allow_fence == (version >= 7)
+    assert not policy.allow_trailing_fence
 
 
 def test_policy_follows_saved_snapshot_even_after_current_protocol_changes(project):
@@ -90,7 +93,8 @@ def test_current_protocols_use_current_capabilities(current_project):
     assert simple.version == 15 and simple.policy.literal_source
     assert simple.policy.review_max_reason_chars is None
     repository = load_protocol(current_project, "spec-mrac-v2")
-    assert repository.version == 6 and repository.policy.repository_audit_mcp
+    assert repository.version == 7 and repository.policy.repository_audit_mcp
+    assert repository.policy.allow_fence
     assert repository.policy.repository_repair_mcp
     assert not repository.policy.finish_last_audit_repair
     assert load_protocol(current_project, "exec-mrac-v1").policy.writable_checkout

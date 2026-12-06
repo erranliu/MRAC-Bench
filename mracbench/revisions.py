@@ -60,7 +60,8 @@ def revision_policy(workflow: str, version: int) -> RevisionPolicy:
         )
     if workflow == "repository-spec-freeze":
         return RevisionPolicy(
-            executable=version in {2, 3, 4, 5, 6},
+            executable=version in {2, 3, 4, 5, 6, 7},
+            allow_fence=version >= 7,
             repair_mode="checkout" if version >= 3 else "json",
             repository_audit_mcp=version >= 4,
             repository_repair_mcp=version >= 6,

@@ -87,7 +87,7 @@ def test_repair_mcp_reads_pinned_source_and_edits_current_spec(project, config, 
     agent = SpecFlowAgent(replies + [audit, audit])
     path, result = run_case(replace(config, protocol_id="spec-mrac-v2"), agent)
     assert result["status"] == "CONVERGED", result["error"]
-    assert result["protocol_version"] == 6 and result["repair_rounds"] == repairs
+    assert result["protocol_version"] == 7 and result["repair_rounds"] == repairs
     assert len(seen_specs) == repairs
     if repairs == 2:
         assert seen_specs[1].count("Failure returns null.") == 1
@@ -115,7 +115,7 @@ def test_saved_v5_repair_keeps_original_tools_after_default_upgrade(project, con
     agent = SpecFlowAgent([lambda r: audit(r, "P2"), needs])
     path, result = run_case(replace(config, protocol_id="spec-mrac-v2"), agent)
     assert result["status"] == "NEEDS_INPUT"
-    data["version"] = 6
+    data["version"] = 7
     descriptor.write_text(yaml.safe_dump(data), encoding="utf-8")
     answer = project / "answer.md"
     answer.write_text("Failure returns null.", encoding="utf-8")
@@ -131,7 +131,12 @@ def test_saved_v5_repair_keeps_original_tools_after_default_upgrade(project, con
 
 
 @pytest.mark.parametrize("prefix", ["", "Audit complete.\n"])
-def test_v6_still_rejects_json_wrapped_in_markdown(config, prefix):
+def test_v6_still_rejects_json_wrapped_in_markdown(project, config, prefix):
+    descriptor = project / "protocols/spec-mrac-v2/protocol.yaml"
+    data = yaml.safe_load(descriptor.read_bytes())
+    data["version"] = 6
+    descriptor.write_text(yaml.safe_dump(data), encoding="utf-8")
+
     def fenced(request):
         return prefix + "```json\n" + audit(request) + "\n```"
 
