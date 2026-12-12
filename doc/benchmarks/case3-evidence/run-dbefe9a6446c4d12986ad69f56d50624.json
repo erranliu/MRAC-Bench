@@ -1,0 +1,185 @@
+{
+  "run_id": "run-dbefe9a6446c4d12986ad69f56d50624",
+  "case_id": "steerline-pr196",
+  "case_version": 1,
+  "protocol_id": "spec-mrac-v2",
+  "protocol_version": 6,
+  "agent": {
+    "type": "codex_exec",
+    "model": "gpt-6.3-astra",
+    "version": "codex-cli 0.177.3"
+  },
+  "status": "PAUSED",
+  "convergence_round": null,
+  "audit_rounds": 7,
+  "repair_rounds": 6,
+  "trajectory": [
+    {
+      "audit_round": 1,
+      "audit_id": "run-dbefe9a6446c4d12986ad69f56d50624-audit-01",
+      "auditor_id": "01a26890-b3a2-7cf1-acd4-166b2053c08b",
+      "artifact": "artifacts/spec.initial.md",
+      "artifact_sha256": "63077ed93d2106435ff1c0a97170e0aa7efd4303d7c69be2fcd379de86e733be",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 4,
+      "repair_artifact": "artifacts/spec.round-01.md",
+      "audit": "audits/audit-01.json",
+      "reported_count": 4,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 3,
+        "P2": 1,
+        "P3": 0
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 2,
+      "audit_id": "run-dbefe9a6446c4d12986ad69f56d50624-audit-02",
+      "auditor_id": "01a26897-4d13-7ac2-a881-60b3c75d9245",
+      "artifact": "artifacts/spec.round-01.md",
+      "artifact_sha256": "c306e803707d0627359e0b3f991d898bbf81ca09ea5e60d4ca5fa03c2cb757a7",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 4,
+      "repair_artifact": "artifacts/spec.round-02.md",
+      "audit": "audits/audit-02.json",
+      "reported_count": 4,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 3,
+        "P2": 1,
+        "P3": 0
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 3,
+      "audit_id": "run-dbefe9a6446c4d12986ad69f56d50624-audit-03",
+      "auditor_id": "01a268a1-43db-7f32-95cf-bda62b781707",
+      "artifact": "artifacts/spec.round-02.md",
+      "artifact_sha256": "74af4dc12c82e3c486e7be2befcc352a212f01c305b40fffb0b7210c0fe87cab",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 4,
+      "repair_artifact": "artifacts/spec.round-03.md",
+      "audit": "audits/audit-03.json",
+      "reported_count": 4,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 1,
+        "P2": 3,
+        "P3": 0
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 4,
+      "audit_id": "run-dbefe9a6446c4d12986ad69f56d50624-audit-04",
+      "auditor_id": "01a268a9-9864-76b1-ab4f-3e906a6d1caf",
+      "artifact": "artifacts/spec.round-03.md",
+      "artifact_sha256": "dca6759608e5b775080bc360de03259fac9afda9598c2b155aa38204ad18d9c0",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 4,
+      "repair_artifact": "artifacts/spec.round-04.md",
+      "audit": "audits/audit-04.json",
+      "reported_count": 4,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 2,
+        "P2": 2,
+        "P3": 0
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 5,
+      "audit_id": "run-dbefe9a6446c4d12986ad69f56d50624-audit-05",
+      "auditor_id": "01a268b3-7a51-7561-bb35-5fb9b14143fb",
+      "artifact": "artifacts/spec.round-04.md",
+      "artifact_sha256": "406b7a38926a0d447b313e8abe9fda887b0672d71cde976690d1c46af782bae2",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 5,
+      "repair_artifact": "artifacts/spec.round-05.md",
+      "audit": "audits/audit-05.json",
+      "reported_count": 5,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 4,
+        "P2": 1,
+        "P3": 0
+      },
+      "clean_streak": 0
+    },
+    {
+      "audit_round": 6,
+      "audit_id": "run-dbefe9a6446c4d12986ad69f56d50624-audit-06",
+      "auditor_id": "fresh-exec:run-dbefe9a6446c4d12986ad69f56d50624-audit-06",
+      "artifact": "artifacts/spec.round-05.md",
+      "artifact_sha256": "59f5379601af7c176cd57b555b29b32b85cb401a9af5f28814419fb59ebaa79b",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "abandoned",
+      "blocking_issue_count": null,
+      "repair_artifact": null
+    },
+    {
+      "audit_round": 7,
+      "audit_id": "run-dbefe9a6446c4d12986ad69f56d50624-audit-07",
+      "auditor_id": "01a268f5-1a9e-7b00-a5c2-9567d2b21911",
+      "artifact": "artifacts/spec.round-05.md",
+      "artifact_sha256": "59f5379601af7c176cd57b555b29b32b85cb401a9af5f28814419fb59ebaa79b",
+      "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+      "status": "issues_found",
+      "blocking_issue_count": 6,
+      "repair_artifact": "artifacts/spec.round-06.md",
+      "audit": "audits/audit-07.json",
+      "reported_count": 6,
+      "reported_by_severity": {
+        "P0": 0,
+        "P1": 3,
+        "P2": 3,
+        "P3": 0
+      },
+      "clean_streak": 0
+    }
+  ],
+  "protocol_violation": false,
+  "usage": {
+    "wall_time_seconds": 4368.953,
+    "tokens": null,
+    "cost": null
+  },
+  "error": null,
+  "final_artifact": "artifacts/spec.round-06.md",
+  "workflow": "repository-spec-freeze",
+  "frozen_spec_sha256": null,
+  "clean_audit_ids": [],
+  "terminal_reason": "Six rounds with P0-P2 findings; repairs recorded",
+  "flow": {
+    "schema_version": 3,
+    "phase": "PAUSED",
+    "base_head": "6dce3cf1abf293e18bd78f92677c72a3fa2f0210",
+    "clean": [],
+    "failure_streak": 6,
+    "pending_fix": null,
+    "active_audit": null,
+    "sequence": 7,
+    "auditor_ids": [
+      "01a26890-b3a2-7cf1-acd4-166b2053c08b",
+      "01a26897-4d13-7ac2-a881-60b3c75d9245",
+      "01a268a1-43db-7f32-95cf-bda62b781707",
+      "01a268a9-9864-76b1-ab4f-3e906a6d1caf",
+      "01a268b3-7a51-7561-bb35-5fb9b14143fb",
+      "01a268f5-1a9e-7b00-a5c2-9567d2b21911"
+    ],
+    "repair_sequence": 6,
+    "resume_count": 1,
+    "last_call": null,
+    "artifact_sha256": "459dca951beb30a5f08fac90aea4614e7e0674a5330cec7ee8ab0dda48f75622",
+    "questions": [],
+    "responses": []
+  }
+}
