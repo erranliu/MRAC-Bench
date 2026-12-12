@@ -1,6 +1,6 @@
 # case3 v1 · harness v2 / v3 历史成绩
 
-有效测试 **22 次**，其中完整流程 18 次，符合门槛的中断 4 次。
+有效测试 **23 次**，其中完整流程 19 次，符合门槛的中断 4 次。
 
 | 模型 | 来源 | 执行条件 | 有效次数 | 收敛 / 未收敛（含中断） | 中断 | 平均时间 | 收敛率 | 平均完成审计次数 |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -17,6 +17,7 @@
 | gpt-6.1-terra | openai | codex_exec / unelevated | 1 | 1 / 0 | 0 | 5.1 分钟 | 100%（1/1） | 4.0 |
 | gpt-6.2-astra | openai | codex_exec / unelevated | 2 | 0 / 2 | 0 | 75.7 分钟 | 0%（0/2） | 6.0 |
 | gpt-6.2-sol | openai | codex_exec / unelevated | 2 | 0 / 2 | 1 | 76.9 分钟 | 0%（0/2） | 5.5 |
+| gpt-6.3-astra | openai | codex_exec / unelevated | 1 | 0 / 1 | 0 | 72.8 分钟 | 0%（0/1） | 6.0 |
 | minimax/minimax-m4 | openrouter | codex_exec / unelevated | 2 | 0 / 2 | 2 | 97.2 分钟 | 0%（0/2） | 5.0 |
 | moonshotai/kimi-k3.1-pro | openrouter | codex_exec / unelevated | 1 | 1 / 0 | 0 | 6.0 分钟 | 100%（1/1） | 2.0 |
 
@@ -47,6 +48,7 @@
 | `run-d1ce03d002cd446d8923f0d1969aab68` | gpt-6.2-astra | codex_exec / unelevated | 未收敛 | PAUSED | 6 / 6 | 6 | 83.6 分钟 | @6 / v3 | [历史汇总快照](case3-v2-v3-valid-results.json) |
 | `run-8bf91d0375344843a2ae3d7ad5d12e50` | gpt-6.2-sol | codex_exec / unelevated | 中断未收敛 | FIX_INVALID | 5 / 5 | 5 | 73.8 分钟 | @6 / v3 | [结果快照](case3-evidence/run-8bf91d0375344843a2ae3d7ad5d12e50.json) |
 | `run-d5c2b5d09ea04302bec5b9083b9aa5c2` | gpt-6.2-sol | codex_exec / unelevated | 未收敛 | PAUSED | 6 / 6 | 6 | 80.1 分钟 | @6 / v3 | [历史汇总快照](case3-v2-v3-valid-results.json) |
+| `run-dbefe9a6446c4d12986ad69f56d50624` | gpt-6.3-astra | codex_exec / unelevated | 未收敛 | PAUSED | 6 / 7 | 6 | 72.8 分钟 | @6 / v3 | [结果快照](case3-evidence/run-dbefe9a6446c4d12986ad69f56d50624.json) |
 | `run-7a60d1220469445eb3a4a5bf530a5c9f` | minimax/minimax-m4 | codex_exec / unelevated | 中断未收敛 | AGENT_ERROR | 5 / 6 | 5 | 105.9 分钟 | @6 / v3 | [结果快照](case3-evidence/run-7a60d1220469445eb3a4a5bf530a5c9f.json) |
 | `run-83c5f57d70954307bfd9f70aea0c240d` | minimax/minimax-m4 | codex_exec / unelevated | 中断未收敛 | AGENT_ERROR | 5 / 5 | 5 | 88.6 分钟 | @6 / v3 | [结果快照](case3-evidence/run-83c5f57d70954307bfd9f70aea0c240d.json) |
 | `run-4523278275104ec0b760026fead6b5b9` | moonshotai/kimi-k3.1-pro | codex_exec / unelevated | 收敛 | CONVERGED | 2 / 2 | 0 | 6.0 分钟 | @5 / v2 | [历史汇总快照](spec-v5-harness2-case3-all-results.json) |

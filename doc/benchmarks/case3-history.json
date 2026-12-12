@@ -967,6 +967,36 @@
       "evidence": "[结果快照](case3-evidence/20261205T234218Z-steerline-pr196-e95c6d9c.json)",
       "source": "result.json（完整原始日志未随仓库归档）",
       "display_model": "Claude Sonnet 5.5 High"
+    },
+    {
+      "run_id": "run-dbefe9a6446c4d12986ad69f56d50624",
+      "batch_id": null,
+      "model": "gpt-6.3-astra",
+      "provider": "openai",
+      "raw_status": "PAUSED",
+      "attempted_audits": 7,
+      "completed_audits": 6,
+      "repair_rounds": 6,
+      "wall_time_seconds": 4368.953,
+      "reasoning_effort": "high",
+      "protocol_version": 6,
+      "harness_version": 3,
+      "conditions": {
+        "cli_version": "codex-cli 0.177.3",
+        "code_sha256": "6744c8a961e42ddacf97e18c122d83382b8b4777326b36bdac2839252ab01946",
+        "execution_spec_sha256": null,
+        "max_audit_rounds": 8,
+        "protocol_sha256": "4d5a7cf6b9d641bb13c33be74fdb0f6039d6b92d227c4998371d7f328da55a8e",
+        "provider_base_url": null,
+        "timeout_seconds": 1800,
+        "windows_sandbox": "unelevated"
+      },
+      "concurrency": 1,
+      "error_stage": null,
+      "error_type": null,
+      "interruption_cause": null,
+      "evidence": "[结果快照](case3-evidence/run-dbefe9a6446c4d12986ad69f56d50624.json)",
+      "source": "result.json（完整原始日志未随仓库归档）"
     }
   ]
 }
